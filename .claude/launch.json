@@ -4,8 +4,21 @@
     {
       "name": "static-preview",
       "runtimeExecutable": "python3",
-      "runtimeArgs": ["-m", "http.server", "8099"],
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8099"
+      ],
       "port": 8099
+    },
+    {
+      "name": "nanas-mockup",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "clients/nanascleaningboston/_archive/mockup/_build/serve.mjs",
+        "4321"
+      ],
+      "port": 4321
     }
   ]
 }

@@ -23,7 +23,7 @@ clients/
 # Local automation/source infrastructure not needed by the static public site
 AGENTS.md
 CLAUDE.md
-agency-skills/
+north-atlas-skills/
 client-templates/
 scripts/
 
