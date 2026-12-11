@@ -199,7 +199,7 @@ Use the approved North Atlas Studio brand system:
 - This rule applies everywhere the North Atlas Studio mark appears: `index.html` (nav + footer), favicon/apple-touch-icon, `og-image.png`, and any skill-generated deliverable (audit reports, case studies, offer sheets, weekly reports). Never a placeholder square-tile-with-letter badge.
 - Main colors: Atlas Navy `#0B1D3A`, Atlas Blue `#2563EB`, Slate `#475569`, Stone `#E2E8F0`, White `#FFFFFF`. Site derives darker navy card tones from Atlas Navy (see `styles/atlas-brand.css` tokens). Text on Atlas Blue buttons is always white (navy-on-blue fails contrast).
 - Typography: Sora SemiBold for headings, Inter for body.
-- IMPORTANT: the brand pack application boards contain TEMPLATE placeholders ("Alex Mercer", "123 Atlas Way, Providence, RI", "401 555" numbers, `northatlasstudio.com` emails). Never copy those into real deliverables — the founder is Manny de Araujo and the service area is Eastern Massachusetts. The production sync flags these placeholder strings.
+- IMPORTANT: the brand pack application boards contain TEMPLATE placeholders ("Alex Mercer", "123 Atlas Way, Providence, RI", "401 555" numbers, `northatlasstudio.com` emails). Never copy those into real deliverables — the founder is Manny DeAraujo and the service area is Eastern Massachusetts. The production sync flags these placeholder strings.
 - Avoid making the visual direction look like crypto, gaming, or abstract AI hype.
 
 ## Report And Audit Format
