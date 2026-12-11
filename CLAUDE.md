@@ -50,7 +50,7 @@ Track reusable operating infrastructure so future sessions inherit the agency ru
 - `AGENTS.md`
 - `CLAUDE.md`
 - `README.md`
-- `agency-skills/`
+- `north-atlas-skills/`
 - `client-templates/`
 - `scripts/production-sync.mjs`
 - `scripts/sync-agent-docs.mjs`
@@ -75,13 +75,13 @@ guessing and producing work that has to be redone:
 - A required business fact is missing or unverified: business name, URL, services, target audience,
   geographic focus, pricing, CMS/platform, or which tool/integration is actually in use.
 - A request could reasonably map to more than one file, skill, or client workspace (for example, which
-  client under `clients/`, which skill in `agency-skills/`, or whether a change is North Atlas's own
+  client under `clients/`, which skill in `north-atlas-skills/`, or whether a change is North Atlas's own
   site vs. a client's).
 - The task would touch a gitignored strategy file (`BUSINESS-BLUEPRINT.md`, `90-day-rollout-plan.md`,
   etc.) in a way that changes positioning, pricing, or claims — confirm before committing to wording.
 - A local/verifiable detail (route, distance, landmark, claim, metric) cannot be confirmed from
   provided material — ask rather than inventing it, per the no-fake-data guardrails already in this
-  file and in `agency-skills/seo-content-writer` and `city-service-cluster-builder`.
+  file and in `north-atlas-skills/seo-content-writer` and `city-service-cluster-builder`.
 - The action is hard to reverse or affects shared/production state (deploy, push, delete, overwrite a
   client workspace) and intent isn't fully explicit.
 
@@ -234,8 +234,8 @@ the browser, can be hosted or shared as a file, and can still be printed or expo
 Use PDF as a secondary/export format for attachments, print, contracts, or clients who explicitly ask
 for a static file. Do not make PDF the source of truth for reports unless requested.
 
-For audits, use `agency-skills/audit-site/assets/report-template.html`.
-For weekly reports, use `agency-skills/report-to-client/assets/report-template.html`.
+For audits, use `north-atlas-skills/audit-site/assets/report-template.html`.
+For weekly reports, use `north-atlas-skills/report-to-client/assets/report-template.html`.
 
 Use `styles/atlas-brand.css` as the shared visual source of truth for public pages and reusable
 deliverables. Landing pages, report templates, audit templates, and future client-facing assets should
@@ -435,7 +435,7 @@ From the 90-day plan, Phase 1 priorities remain:
 
 ## Agency Skill Library
 
-North Atlas Studio's skill library is platform-neutral and, since 2026-11-12, lives in the shared skills repo `~/agent-skills/` (one folder per skill). That repo is the source of truth; `agency-skills/` in this repo is a read-only snapshot kept so existing paths resolve. The library covers reusable agency workflows, including AI Search Readiness Audit, Apify local lead prospecting, Google Business Profile optimization, lead tracking, schema/FAQ sync, city-service page planning, website build checklists, reporting, review workflows, launch QA, and proof packaging.
+North Atlas Studio's skill library is platform-neutral and, since 2026-11-12, lives in the shared skills repo `~/agent-skills/` (one folder per skill). That repo is the source of truth; `north-atlas-skills/` in this repo is a read-only snapshot kept so existing paths resolve. The library covers reusable agency workflows, including AI Search Readiness Audit, Apify local lead prospecting, Google Business Profile optimization, lead tracking, schema/FAQ sync, city-service page planning, website build checklists, reporting, review workflows, launch QA, and proof packaging.
 
 How the tools get them (symlinks, no copies):
 

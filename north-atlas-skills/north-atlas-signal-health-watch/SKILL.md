@@ -20,7 +20,7 @@ triggers — closing the loop from "something changed in the market" back to "so
   the vault root from `VAULT_PATH` in `~/Agentic OS Build/config/os.config` (or use the one the run
   prompt supplies). Never guess it.
 - **Repo paths** such as `scripts/...`, `styles/...`, `clients/...` and `CLAUDE.md`/`AGENTS.md` are
-  relative to the agency repo, `~/Website & SEO Agency`. If the session started somewhere else,
+  relative to the agency repo, `~/North Atlas Studio`. If the session started somewhere else,
   work from that folder.
 - **Skill files** (`references/...`, `assets/...`, `../other-skill/...`) are relative to this
   skill's own folder.

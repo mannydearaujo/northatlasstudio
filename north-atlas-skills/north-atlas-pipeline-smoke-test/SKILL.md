@@ -31,7 +31,7 @@ every time — this skill exercises that guardrail on purpose, it doesn't bypass
   the vault root from `VAULT_PATH` in `~/Agentic OS Build/config/os.config` (or use the one the run
   prompt supplies). Never guess it.
 - **Repo paths** such as `scripts/...`, `styles/...`, `clients/...` and `CLAUDE.md`/`AGENTS.md` are
-  relative to the agency repo, `~/Website & SEO Agency`. If the session started somewhere else,
+  relative to the agency repo, `~/North Atlas Studio`. If the session started somewhere else,
   work from that folder.
 - **Skill files** (`references/...`, `assets/...`, `../other-skill/...`) are relative to this
   skill's own folder.
@@ -132,7 +132,7 @@ one clear flag is enough until it's acknowledged or ages out.
      -F "business=<marker> — automated pipeline check, do not process" \
      -F "website=https://example.com" \
      -F "email=mannydearaujo@gmail.com" \
-     -F "message=Automated end-to-end pipeline smoke test. Expected to be auto-declined as placeholder test data — see agency-skills/north-atlas-pipeline-smoke-test."
+     -F "message=Automated end-to-end pipeline smoke test. Expected to be auto-declined as placeholder test data — see north-atlas-skills/north-atlas-pipeline-smoke-test."
    ```
    **`_gotcha` must be submitted empty** — it's Formspree's honeypot field; filling it causes
    Formspree to silently discard the submission as spam, which would look identical to a real
