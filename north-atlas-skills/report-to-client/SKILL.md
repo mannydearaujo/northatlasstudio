@@ -28,6 +28,12 @@ asks otherwise.
 1. **Confirm inputs:** client, reporting window, GA4 data (screenshots/exports), Search Console if relevant, GBP activity, and the work log (what North Atlas actually did this week). Read the client's event conventions from their operating manual — headline numbers use the REAL-lead definitions from `lead-tracking-installer`, nothing else.
 2. **Read `references/weekly-report-template.md`** for English reports, or `references/weekly-report-template.pt-BR.md` for pt-BR reports. Content order stays the same: real leads (headline) → supporting activity (secondary intent, honestly labeled) → funnel health → work completed → next week's work → owner asks.
 3. **Verify every number against its source before it goes in the report.** If a number can't be verified, it doesn't ship — write "not yet measurable" instead. Never fill gaps with estimates.
+3a. **Google AI answers (when the client's Search Console is accessible):** add one line to the
+   Search section with clicks, impressions and CTR from AI Overviews and AI Mode for the reporting
+   window, read from Search Console → Performance → Generative AI features (website only; the API
+   does not expose it as of 2026-12-07). Word it as Google's measurement of what happened, e.g. "Google
+   AI answers sent 1 click from 184 appearances (0.5%)". Never present it as a forecast, a target or
+   proof that AI will send more customers. No access to the property: "not yet measurable".
 4. **Write plain-English trend context:** what moved, why (if known), what we're doing about it. One honest sentence beats a chart the owner won't read. Vanity metrics (impressions without clicks, sessions without leads) appear only as context, never as wins.
 5. **Produce the branded HTML dashboard** from `assets/report-template.html`, filling every placeholder. Save as `weekly-report-[client-slug]-[YYYY-MM-DD].html` in `clients/[client-slug]/reports/`. Include the internal-notes section (QA observations, upsell signals) as a SEPARATE internal file, never in the client deliverable.
 

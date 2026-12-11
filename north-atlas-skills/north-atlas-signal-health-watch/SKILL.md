@@ -55,6 +55,11 @@ triggers — closing the loop from "something changed in the market" back to "so
       - Search Console clicks drop more than ~30% run-over-run.
       - Do not flag improvements — only regressions need a trigger.
    e. Update the history entry for that property with this run's numbers and timestamp.
+   f. Baseline check: read the newest `10-outputs/reports/baselines/search-baseline-*.json` in the
+      vault. If a Google core update has started since that baseline was taken (check the latest
+      `10-outputs/briefs/ai-news-*.md` or Google's Search Status Dashboard), report this run's
+      28-day clicks, average position and real-lead events against the baseline and name the
+      update's start date, so movement is read against the update rather than recent site changes.
 4. Rewrite (not append-forever) a "Signal Watch" section in
    `01-projects/north-atlas-studio/CURRENT-STATE.md` with the latest numbers per property and the
    run timestamp — this section always reflects the most recent pull, not a growing log.
@@ -65,6 +70,45 @@ triggers — closing the loop from "something changed in the market" back to "so
 6. Write `SIGNAL-HISTORY.json` back to the vault.
 7. Report a short summary: current numbers per property, and call out any anomalies by name. If
    nothing changed meaningfully, say so plainly rather than padding the report.
+
+## AI Overviews / AI Mode numbers
+
+Search Console shows clicks, impressions and CTR from AI Overviews and AI Mode (Performance →
+Generative AI features, added 2026-12-01). As of 2026-12-07 the Search Console **API does not expose
+them**, so this skill cannot pull them with the service account. Do not estimate them. When a run's
+summary mentions AI, say "AI numbers: Search Console website only" and leave them out of
+`SIGNAL-HISTORY.json`. Record AI numbers by hand only in baselines and client reports.
+
+Verified directly against the API on 2026-12-07, not assumed: `type` accepts only `web`, `image`,
+`video`, `news`, `discover`, `googleNews` and `webMultimodal` — there is no AI type — and a query
+grouped by `searchAppearance` returned no AI value on any of the three watched properties. Re-probe
+before concluding the gap still exists; if a generative-AI type or appearance appears, add a 28-day
+AI clicks/impressions/CTR pull per property here.
+
+**Pulling the numbers by hand** (about a minute for all three). Deep link, no clicking through:
+
+    https://search.google.com/u/<PROFILE>/search-console/performance/search-analytics/ai?resource_id=<url-encoded site>&num_of_days=<28|90>
+
+The profile index matters, because the properties sit on two different Google accounts:
+
+| Property | Profile | Account |
+|---|---|---|
+| North Atlas Studio | `/u/0/` | Manny's own Google account |
+| AlphaGutterCo | `/u/0/` | Manny's own Google account |
+| Golden Paws Pet Grooming | `/u/1/` | `goldenpawslexington@gmail.com` |
+
+Using the wrong profile returns "Oops, you don't have access to this property" rather than an empty
+report, which is easy to misread as "no AI data". Check the account before recording a zero.
+
+What the AI report does and does not give you: clicks, impressions and CTR only — **no average
+position**, and breakdowns by Pages, Countries, Devices and Days but **no queries**. Its data also
+runs about a day ahead of the API-sourced rows in the same baseline, so note both windows rather
+than presenting them as one period.
+
+Two neighbouring API features, checked 2026-12-07 so nobody re-investigates them: `webMultimodal`
+(Lens, Circle to Search, image uploads) works but is negligible here — 10, 5 and 4 impressions and
+zero clicks across 90 days for the three properties. `brandedClassification` (BRANDED/NON_BRANDED)
+returns no rows at all for these properties; it is volume-gated and they are too small to qualify.
 
 ## Guardrails
 
