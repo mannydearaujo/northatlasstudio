@@ -83,7 +83,7 @@ flags old naming, placeholder proof metrics, missing positioning language,
 ## Agency Skills
 
 Reusable North Atlas workflows live in the shared skills repo `~/agent-skills/`, which is
-symlinked into Codex (`~/.agents/skills/`) and Claude (`~/.claude/skills/`). `agency-skills/`
+symlinked into Codex (`~/.agents/skills/`) and Claude (`~/.claude/skills/`). `north-atlas-skills/`
 here is a read-only snapshot. Future agency work should use the relevant skill for
 prospecting, audits, GBP optimization, client builds, tracking, reporting,
 launch QA, proof, and retainers.
@@ -112,7 +112,7 @@ Track reusable operating infrastructure:
 - `AGENTS.md`
 - `CLAUDE.md`
 - `README.md`
-- `agency-skills/`
+- `north-atlas-skills/`
 - `client-templates/`
 - `scripts/production-sync.mjs`
 - `scripts/sync-agent-docs.mjs`

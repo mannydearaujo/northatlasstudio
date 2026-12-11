@@ -11,7 +11,7 @@ const checkOnly = process.argv.includes("--check");
 
 const paths = {
   agents: path.join(root, "AGENTS.md"),
-  agencySkills: path.join(root, "agency-skills"),
+  agencySkills: path.join(root, "north-atlas-skills"),
   blueprint: path.join(root, "BUSINESS-BLUEPRINT.md"),
   claude: path.join(root, "CLAUDE.md"),
   index: path.join(root, "index.html"),

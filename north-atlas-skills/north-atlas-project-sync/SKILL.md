@@ -14,7 +14,7 @@ Keep the agency's documentation truthful after changes: source-of-truth order re
 
 1. **Identify what changed:** agency site copy/pages, offers/pricing, proof, skills, or internal docs. Read `references/source-of-truth-order.md` — updates flow downhill from the source of truth, never sideways.
 2. **Update the affected docs** in source-of-truth order. New client won? Follow `references/new-client-tasklist-rule.md`.
-3. **Production-facing change?** Run the sync scripts from the agency repo (`~/Website & SEO Agency`):
+3. **Production-facing change?** Run the sync scripts from the agency repo (`~/North Atlas Studio`):
    ```bash
    npm run sync:agents        # AGENTS.md regenerated from CLAUDE.md
    npm run sync:production    # BUSINESS-BLUEPRINT.md production snapshot
