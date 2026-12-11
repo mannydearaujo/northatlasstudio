@@ -10,7 +10,8 @@ mkdir -p "$LA" "${REPO_PATH}/.ops/logs"
 for label in com.northatlasstudio.capture-curate com.northatlasstudio.signal-watch com.northatlasstudio.audit-lead-watch; do
   SRC="${REPO_PATH}/bin/autopilot/${label}.plist"
   DST="${LA}/${label}.plist"
-  # Two separate hazards, both triggered by the "&" in "Website & SEO Agency":
+  # Two separate hazards, both triggered by an "&" in the repo path (the folder
+  # was "Website & SEO Agency" until 2026-12-11; now "North Atlas Studio"):
   #  1. sed treats & (and \) as special in the REPLACEMENT text, so
   #     sed "s|__REPO__|${REPO_PATH}|" expanded & back to the matched text and
   #     wrote "/Users/.../Website __REPO__ SEO Agency" — agents died with exit 127.
