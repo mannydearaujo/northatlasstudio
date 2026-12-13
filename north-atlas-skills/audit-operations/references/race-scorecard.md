@@ -31,6 +31,13 @@ Use the same period for every number, the last 90 days if possible. Mark each on
 - **Owner estimate:** said on the call. Never present it as measured.
 - **Unknown:** nobody can say. That is a finding too.
 
+**Check what a number counts before relying on it.** Read the column's definition or test it on a few
+records. Booking software may count upcoming or cancelled appointments as visits, which can make
+rebooking look far worse than it is. Be suspicious of any rate near 0% or 100%.
+
+To measure return visits, follow the same customers between two dated exports. Keep customer files
+on this computer and save totals only.
+
 ## Pick the bottleneck
 
 1. Work out the rate from each stage to the next.
