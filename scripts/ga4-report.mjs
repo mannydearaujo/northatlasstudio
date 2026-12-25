@@ -168,6 +168,29 @@ async function runReport(propertyId, accessToken, days, eventNames) {
     };
   }
 
+  // Mirror Alpha's saved GA4 report, including when a caller requests all events.
+  if (propertyId === "538277590") {
+    const excludeTests = {
+      notExpression: {
+        orGroup: {
+          expressions: [
+            { filter: {
+              fieldName: "sessionSourceMedium",
+              stringFilter: { matchType: "EXACT", value: "internal_test / qa" },
+            } },
+            { filter: {
+              fieldName: "sessionCampaignName",
+              inListFilter: { values: ["alpha_dec20_f", "alpha_dec20_rs", "alpha_desktop_recheck_f"] },
+            } },
+          ],
+        },
+      },
+    };
+    body.dimensionFilter = body.dimensionFilter
+      ? { andGroup: { expressions: [body.dimensionFilter, excludeTests] } }
+      : excludeTests;
+  }
+
   const response = await fetch(endpoint, {
     method: "POST",
     headers: {

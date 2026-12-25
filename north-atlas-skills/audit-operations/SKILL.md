@@ -2,27 +2,26 @@
 name: audit-operations
 allowed-tools: Read, Write, Bash, WebSearch, Skill
 description: >-
-  Run North Atlas Studio's "AI Operations Check" — the free ~20-minute discovery call named in
-  BUSINESS-BLUEPRINT.md's Offer Stack — with a local business owner: pull out real time-consuming
-  bottlenecks, and prescribe fixes (existing AI Operations installs first, off-the-shelf AI/SaaS
-  tools second) sized to a business that small. Use this whenever Manny is prepping for, running, or
-  has just finished an AI Operations Check call; needs to analyze a business-workflow discovery call
-  transcript; or needs to work out which install(s) to recommend and roughly price for a prospect. It
-  is the AI-operations analog to `audit-site` — same internal-diagnostic role, applied
-  to a business's day-to-day workflows instead of its website. It DIAGNOSES; it does not build the
-  automation (that's a hand-built n8n workflow, Claude skill, or custom GPT once scope is agreed) and
-  it does not write the client-facing pitch (`offer-sheet-builder` does that from this skill's
-  findings).
+  Run North Atlas Studio's "AI Operations Check", the free ~20-minute discovery call in
+  BUSINESS-BLUEPRINT.md's Offer Stack: score a local business with RACE (Reach, Acquire, Convert,
+  Expand), find the one real bottleneck, and prescribe right-sized fixes (existing AI Operations
+  installs first, off-the-shelf AI/SaaS tools second). Use whenever Manny is prepping for, running, or
+  has just finished a check call; asks what is holding a business back; has a business-workflow
+  discovery call transcript to analyze; or needs to decide which install(s) to recommend and roughly
+  price. Also holds the output test and handoff sheets used before an install goes live. It is the
+  AI-operations analog to `audit-site`: an internal diagnostic of day-to-day workflows, not the
+  website. It DIAGNOSES; it does not build the automation, and it does not write the client-facing
+  pitch (`offer-sheet-builder` does that from its findings).
 metadata:
-  updated: "2026-07-23"
+  updated: "2026-12-25"
 ---
 
 # AI Operations Check
 
 This skill turns North Atlas Studio's "AI Operations Check" — the free, ~20-minute call in Core
 Service #4 (`BUSINESS-BLUEPRINT.md` § "AI Operations Installs") — into a repeatable diagnostic. It
-takes a discovery-call transcript (or Manny's own notes if there's no recorder), pulls out the
-owner's real bottlenecks, and prescribes fixes: **the existing AI Operations catalog first, general
+takes a discovery-call transcript (or Manny's own notes if there's no recorder), finds the stage that
+is holding the business back, and prescribes fixes: **the existing AI Operations catalog first, general
 off-the-shelf AI/SaaS tools second.** Output is an internal findings note for Manny's own scoping and
 pricing decision — never a client-facing document.
 
@@ -42,7 +41,7 @@ client-facing framing, price, and format; this skill only diagnoses and suggests
 - It never invents a new offer tier. Recommendations map back to the **Offer Stack rows that already
   exist** (`report automation` / `missed-call text-back and lead capture` / `review request and
   reply, invoice follow-up`) wherever the fit is real. Only reach past that catalog when nothing in it
-  actually solves the stated bottleneck — see Step 3.
+  actually solves the stated bottleneck — see Step 4.
 
 ## Messaging guardrails (apply to every word of output)
 
@@ -76,12 +75,29 @@ client-facing hand-off (`offer-sheet-builder`) is where Portuguese applies — n
 You need either a **call transcript** (Fathom, Otter, Fireflies, or similar AI notetaker — put one on
 every AI Operations Check call going forward) or, if no recorder was used, **Manny's own notes** from
 the call. You also need basic business context: name, industry/vertical, rough size (employee count,
-revenue band if known) — this is what makes Step 3's right-sizing possible.
+revenue band if known) — this is what makes Step 4's right-sizing possible.
 
 If neither a transcript nor notes exist yet, this skill has nothing to work from — say so rather than
 guessing at what the call covered.
 
-### Step 2 — Extract bottlenecks
+If the call hasn't happened yet, prepare Manny with the call outline in `references/race-scorecard.md`.
+
+**Founding audits (60 minutes)** use the kit in `~/North Atlas Studio/clients/founding-audit-kit/`; read
+its `README.md` first. It holds the offer, intake questions, call script, consent wording and one-page
+client plan in English and pt-BR. Write the internal findings note (Step 8) first, then the values file
+for the client plan. The plan never carries prices, and nothing is sent without Manny's yes.
+Don't record, or use a transcript of, a call unless everyone on it agreed to the recording.
+
+### Step 2 — Score the business with RACE
+
+Read `references/race-scorecard.md`. Start with the capacity question, then fill in Reach, Acquire,
+Convert and Expand with the owner's numbers, marking each one measured, owner estimate or unknown.
+Name **one** primary bottleneck and show the comparison behind it.
+
+Never fill a gap with a guess or an industry average. If the numbers are too thin to choose, say so
+and make measurement the recommended next step.
+
+### Step 3 — Extract bottlenecks
 
 Read the transcript/notes and pull out concrete, specific pain points — not categories. Anchor each
 one to something the owner actually said (a quote or close paraphrase), the way `seo-content-writer`
@@ -92,12 +108,19 @@ borrowed from the discovery-call pattern this skill assumes Manny is already run
 - What have they already tried to fix or automate, and why did it not stick?
 - What's the one process they'd delete if they could?
 
+Tie each pain point to a RACE stage or to capacity. One that touches neither goes on a "later" list;
+it isn't a recommendation.
+
 Note anything that sounds like a workaround for a missing tool (e.g., "I just keep it all in my
 head" / "my wife does that on Sundays") — those are often the highest-signal findings.
 
-### Step 3 — Match bottlenecks to fixes
+### Step 4 — Break down the goal and match fixes
 
-For each bottleneck, check in this order:
+Read `references/goal-factoring.md` and break the primary bottleneck into concrete actions. First
+check whether a setting in a tool they already pay for solves it. If it does, recommend that, even
+when it means no install to sell.
+
+For each action that still needs a fix, check in this order:
 
 1. **Does an existing AI Operations install solve it?** Check the three cataloged in
    `BUSINESS-BLUEPRINT.md` first — report automation, missed-call text-back/lead capture, review
@@ -118,7 +141,7 @@ For each bottleneck, check in this order:
    GPT trained on the business's own materials) rather than forcing a generic tool onto it. Same
    pricing caveat as above — flag it, don't price it here.
 
-### Step 4 — Classify effort vs. impact
+### Step 5 — Classify effort vs. impact
 
 Sort every recommendation into one of two buckets, using `references/effort-impact-framework.md`:
 
@@ -129,7 +152,7 @@ Sort every recommendation into one of two buckets, using `references/effort-impa
   needing more than a sign-up-and-go install). These are what turn into a follow-up conversation, not
   something to close live in a 20-minute call.
 
-### Step 5 — Estimate time impact (conservatively)
+### Step 6 — Estimate time impact (conservatively)
 
 For each quick win, estimate hours/week reclaimed **based on what the owner actually described**, not
 a generic benchmark. State the estimate as a range, not a single confident number, and note the
@@ -137,7 +160,7 @@ guardrail from above: this is illustrative, not a guarantee. Do not attempt a fo
 dollar figure unless the owner gave you their own hourly-value estimate to multiply against — don't
 invent one.
 
-### Step 6 — Suggested scope/pricing (internal only)
+### Step 7 — Suggested scope/pricing (internal only)
 
 For each recommended fix, note which existing Offer Stack row it maps to (with its existing price
 band from `BUSINESS-BLUEPRINT.md`) or, if it's a candidate for something not yet in the Offer Stack
@@ -145,17 +168,20 @@ band from `BUSINESS-BLUEPRINT.md`) or, if it's a candidate for something not yet
 that's a pricing decision for Manny, not this skill. This section is for Manny's own scoping, the same
 way `audit-site`'s Step 7 works — internal shorthand, not a pitch.
 
-### Step 7 — Write the internal findings note
+### Step 8 — Write the internal findings note
 
 Default output is a **concise internal Markdown note** — most AI Operations Checks are short calls
 that close live, and a full branded dashboard would be overkill for that. Structure:
 
 1. **Business snapshot** — name, vertical, rough size, call date.
-2. **Bottlenecks found** — each with its supporting quote/evidence.
-3. **Recommended fixes** — grouped Quick wins / Bigger opportunities, each tied to a bottleneck, each
-   noting which Offer Stack row it maps to (or flagged as "not yet in the Offer Stack" per Step 6).
-4. **Estimated time impact** — conservative range, framed as illustrative.
-5. **Suggested next step** — close live vs. needs a follow-up conversation, and why.
+2. **RACE scorecard** — capacity answer, the four stages with each number's type and source, and the
+   primary bottleneck.
+3. **Bottlenecks found** — each with its supporting quote/evidence.
+4. **Recommended fixes** — grouped Quick wins / Bigger opportunities, each tied to a bottleneck, each
+   noting which Offer Stack row it maps to (or flagged as "not yet in the Offer Stack" per Step 7).
+5. **Estimated time impact** — conservative range, framed as illustrative.
+6. **Baseline** — the metric the fix should move, its current number, and what is still missing.
+7. **Suggested next step** — close live vs. needs a follow-up conversation, and why.
 
 Save as `clients/prospecting/<slug>/ai-ops-check-<slug>-<date>.md` (or the client's own
 `clients/<slug>/` workspace if this is an existing client, not a new prospect).
@@ -168,13 +194,26 @@ not exist yet for this skill; build it reusing the existing shell's visual syste
 inventing a new one, and treat that as a follow-up task, not a blocker to shipping the Markdown
 version today.
 
+### Step 9 — After the client says yes
+
+This skill doesn't build the install, but these gates apply to every one:
+
+1. **Baseline recorded** before launch, using the gate in `references/race-scorecard.md`.
+2. **Output tested** with `references/output-test-sheet.md`. Any must-pass failure blocks launch.
+3. **Handed off** with `references/handoff-sheet.md`: a named owner, client-owned accounts, a tested
+   off switch, a weekly sync and a 30-day check.
+
+Save completed sheets in `clients/<slug>/ai-ops/`.
+
 ## What good looks like
 
+- **One** primary bottleneck is named, with the numbers behind it and each number's source.
 - Every bottleneck is **specific to this business**, backed by something the owner actually said —
   never a generic checklist.
 - Every recommendation is **right-sized** — no enterprise tooling pitched at a 3-person shop, no
   vague "just use AI" hand-waving.
-- The existing AI Operations catalog is checked **before** reaching for anything else.
+- Settings in tools they already pay for are checked first, then the AI Operations catalog, **before**
+  reaching for anything new.
 - Time-impact estimates are **conservative and framed as illustrative**, never a guarantee.
 - Nothing outside the current Offer Stack gets a price attached without flagging it as a decision for
   Manny first.

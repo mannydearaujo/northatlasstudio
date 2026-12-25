@@ -1,6 +1,7 @@
 # Tool research sources and order of preference
 
-Check in this order. Stop as soon as a genuine fit is found — don't keep shopping past a good match.
+First check whether a setting in a tool the client already pays for solves it (see
+`goal-factoring.md`). If not, check in this order. Stop as soon as a genuine fit is found — don't keep shopping past a good match.
 
 ## 1. North Atlas's own AI Operations catalog (always check first)
 

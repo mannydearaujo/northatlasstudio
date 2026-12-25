@@ -1,6 +1,6 @@
 # North Atlas Studio - Agent Operating Guide
 
-Last reviewed: 2026-07-11
+Last reviewed: 2026-12-25
 
 This file is the shared project memory for AI assistants working on North Atlas Studio. `AGENTS.md` is generated from this file; after editing this file, run `node scripts/sync-agent-docs.mjs`.
 
@@ -92,11 +92,11 @@ work; reserve questions for points that would otherwise force a guess that's exp
 
 ## Project Snapshot
 
-North Atlas Studio is a practical website, local SEO, AI-assisted discovery readiness, and lead tracking agency for local service businesses.
+North Atlas Studio is the business side of Manny DeAraujo's consulting for local service businesses. Since 2026-12-25 its goals lead with consulting and AI systems implementation, supported by websites, local SEO, AI-assisted discovery readiness, and lead tracking. The public site still leads with websites and local SEO until Manny approves new copy.
 
-Core promise: websites that turn local searches into leads.
+Public site promise: websites that turn local searches into leads.
 
-Positioning to preserve:
+Public positioning to preserve until Manny approves a change:
 
 > North Atlas Studio builds and improves websites for local service businesses, structures them for Google, local SEO, and AI-assisted discovery, then tracks real lead actions in GA4 so owners can see what is actually generating calls, quotes, and bookings.
 
@@ -108,7 +108,7 @@ Read these before making strategy, copy, SEO, offer, or reporting changes:
 
 1. `BUSINESS-BLUEPRINT.md` - primary source of truth for positioning, offers, proof, operating model, and production snapshot.
 2. `README.md` - project summary, local development, deployment, and production sync commands.
-3. `90-day-rollout-plan.md` - current business rollout, offer stack, phase priorities, and income path.
+3. `90-day-rollout-plan.md` - current goals, monthly priorities, and what to do with the results.
 4. `NEXT-STEPS.md` - current tooling status and next build priority.
 5. `ai-search-reference.md` - AI search readiness claims, Google/web.dev source library, guardrails, and tool ideas.
 6. `GA4-lead-logic.md` - what counts as a real lead, secondary intent, and diagnostics.
@@ -405,23 +405,22 @@ When picking up this thread in a future session: check `01-projects/north-atlas-
 
 ## Active Priorities
 
-From `NEXT-STEPS.md`, the AI Search Readiness Audit skill and the broader agency skill library are built, tested, and mirrored into Codex and Claude. Do not rebuild them from scratch.
+Direction set by Manny on 2026-12-25: the agency's goals lead with **consulting and AI systems implementation** for
+local service businesses. The current goals, dates and decision rules are in `90-day-rollout-plan.md` (local file).
 
-Suggested next moves:
+Order of work:
 
-1. Run `apify-local-lead-prospecting` on a real Apify or Google Maps export.
-2. Send the highest-fit prospects through `audit-site` and `google-business-profile-optimizer`.
-3. Use `offer-sheet-builder` to package the next step before outreach or follow-up.
-4. Send the Golden Paws, AlphaGutterCo, and third audit reports to a fresh eye or business owners as the first real Free Site Audit deliverables.
+1. **Consult:** run the founding audits with `clients/founding-audit-kit/` and `audit-operations`.
+2. **Implement:** turn a plan into a paid fix, then install, test, hand over and measure it.
+3. **Teach:** train the owner's team when they would rather run it themselves.
+4. **Support:** websites, local SEO and lead tracking for current clients, and wherever an audit shows that is the fix.
 
-From the 90-day plan, Phase 1 priorities remain:
+Don't build new automations, landing pages or tools until a founding audit leads to a paid fix. Cold outreach and
+scraped lead lists stay off unless Manny restarts them.
 
-- write Golden Paws and AlphaGutterCo case studies with real GA4 screenshots;
-- finalize a one-page offer sheet;
-- create a client-facing education asset for Google visibility + AI visibility + conversion visibility;
-- get testimonials;
-- run weekly reports every Monday;
-- lock niche target and geographic radius.
+This is an internal change. Prices, the public website copy, and the rule against public "AI Operations" copy before
+one completed paid install stay as they are until Manny approves a change. The skill library is already built; don't
+rebuild it.
 
 ## Editing Guidance
 
