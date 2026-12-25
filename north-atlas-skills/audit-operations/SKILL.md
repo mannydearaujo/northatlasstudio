@@ -13,7 +13,7 @@ description: >-
   website. It DIAGNOSES; it does not build the automation, and it does not write the client-facing
   pitch (`offer-sheet-builder` does that from its findings).
 metadata:
-  updated: "2026-12-12"
+  updated: "2026-12-25"
 ---
 
 # AI Operations Check
@@ -81,6 +81,12 @@ If neither a transcript nor notes exist yet, this skill has nothing to work from
 guessing at what the call covered.
 
 If the call hasn't happened yet, prepare Manny with the call outline in `references/race-scorecard.md`.
+
+**Founding audits (60 minutes)** use the kit in `~/North Atlas Studio/clients/founding-audit-kit/`; read
+its `README.md` first. It holds the offer, intake questions, call script, consent wording and one-page
+client plan in English and pt-BR. Write the internal findings note (Step 8) first, then the values file
+for the client plan. The plan never carries prices, and nothing is sent without Manny's yes.
+Don't record, or use a transcript of, a call unless everyone on it agreed to the recording.
 
 ### Step 2 — Score the business with RACE
 
