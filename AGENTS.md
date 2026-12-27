@@ -172,7 +172,7 @@ That script checks:
 - Future upgrade: branded email such as `hello@northatlasstudio.com`.
 - Header includes an English/Portuguese language switcher for English-speaking and Brazilian Portuguese-speaking local business owners. This is a usability/sales layer, not a full Portuguese SEO route yet.
 
-Redesign (built 2026-12-26 on branch `claude/site-redesign`, not published until Manny approves):
+Redesign (published 2026-12-26 with Manny's approval):
 
 - English pages lead with AI consulting, the AI & Business Audit and AI systems implementation. Websites, local SEO and lead tracking support them. New pages: `ai-business-audit/` and `privacy/`.
 - English pages use `styles/studio.css` and `assets/site/`. Portuguese pages keep the older design until the Portuguese phase.
