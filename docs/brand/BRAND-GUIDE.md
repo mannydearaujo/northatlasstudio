@@ -3,6 +3,9 @@
 _Supersedes the v1 guide after the 2026-07-05 rename. Source of truth: the
 board images in `North_Atlas_Studio_Brand_Pack/` at the repo root._
 
+
+> **English website, 2026-12-26 redesign:** uses the white mountain mark, Manrope type, navy `#071224` and blue `#104BEC` (`styles/studio.css`, `assets/site/`). The compass system below still covers the Portuguese pages and other deliverables.
+
 ## Brand idea
 **Strategic · Data-Driven · Local-First · Future-Ready.**
 
