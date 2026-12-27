@@ -167,20 +167,27 @@ That script checks:
 - Future upgrade: branded email such as `hello@northatlasstudio.com`.
 - Header includes an English/Portuguese language switcher for English-speaking and Brazilian Portuguese-speaking local business owners. This is a usability/sales layer, not a full Portuguese SEO route yet.
 
+Redesign (built 2026-12-26 on branch `claude/site-redesign`, not published until Manny approves):
+
+- English pages lead with AI consulting, the AI & Business Audit and AI systems implementation. Websites, local SEO and lead tracking support them. New pages: `ai-business-audit/` and `privacy/`.
+- English pages use `styles/studio.css` and `assets/site/`. Portuguese pages keep the older design until the Portuguese phase.
+- Manny's name does not appear anywhere on the public site, including titles and schema. Say "we" or "our founder" (Manny, 2026-12-26).
+- Show locations on a real map, never a drawn diagram. The maps use US Census TIGERweb data (public domain).
+- Each illustration appears once on the site. The Zakim Bridge image is the homepage hero only.
+- `contact/` holds both forms. Subjects: "AI & Business Audit request" and "Free Site Audit request". The sharing checkbox shows the condition was read; permission is given by email.
+- Copies served anywhere other than northatlasstudio.com never send a form or count in GA4.
+
 Current homepage structure:
 
-1. Sticky header and CTA.
-2. Hero: "Websites that turn local searches into leads."
-3. Services: Conversion Website Builds, Local SEO & AI-Assisted Discovery, Lead Tracking & Reporting.
-4. AI-assisted discovery education.
-5. Search direction strategy: Google visibility, AI visibility, conversion visibility.
-6. Proof: Golden Paws and AlphaGutterCo.
-7. Why this works.
-8. Process: Audit, Rebuild, Track, Report.
-9. Case studies.
-10. FAQ.
-11. Contact / Free Site Audit form.
-12. Footer.
+1. Header and audit button.
+2. Hero: "Find out where you're losing customers and time."
+3. Links to the audit, AI integration and workflow automation.
+4. What the audit gives you.
+5. Services accordion.
+6. Work: Golden Paws and Alpha Seamless Gutter, with the family tie stated.
+7. About the founder, unnamed.
+8. Questions.
+9. Closing request and footer.
 
 ## Brand Rules
 
@@ -189,11 +196,12 @@ Use the approved North Atlas Studio brand system:
 - Brand source of truth: `North_Atlas_Studio_Brand_Pack/` boards (identity system, logo usage, applications). Brand words: Strategic · Data-Driven · Local-First · Future-Ready.
 - Feel: premium, modern, strategic digital studio — clear, measured, direct, practical.
 - Public landing page visual direction: match the Digital & Social Applications board — dark Atlas Navy hero, white feature strip, compact uppercase nav, bright Atlas Blue CTA, atlas/map/pin growth graphic, and clean white content sections. Do not bring back the older grid-line website background on the public page.
+- English website since the 2026-12-26 redesign: white mountain mark (`assets/site/icon.svg`), Manrope type, near-black navy `#071224`, blue `#104BEC`. The compass logo and Sora/Inter below still apply to Portuguese pages and other deliverables.
 - Logo: compass ring + globe grid + location pin with Atlas Blue north arrow. Vector recreations live in `assets/brand/atlas/` (`atlas-mark-white.svg` for dark backgrounds, `atlas-mark-navy.svg` for light, `favicon.svg`/`favicon-512.png` navy app-icon tile). Old pre-rename assets in `assets/brand/svg|png` are retired and removed — do not reference them.
 - Logo usage per the pack: keep clear space (height of the "N"), don't stretch, recolor, rotate, add effects, or place on busy backgrounds.
 - This rule applies everywhere the North Atlas Studio mark appears: `index.html` (nav + footer), favicon/apple-touch-icon, `og-image.png`, and any skill-generated deliverable (audit reports, case studies, offer sheets, weekly reports). Never a placeholder square-tile-with-letter badge.
 - Main colors: Atlas Navy `#0B1D3A`, Atlas Blue `#2563EB`, Slate `#475569`, Stone `#E2E8F0`, White `#FFFFFF`. Site derives darker navy card tones from Atlas Navy (see `styles/atlas-brand.css` tokens). Text on Atlas Blue buttons is always white (navy-on-blue fails contrast).
-- Typography: Sora SemiBold for headings, Inter for body.
+- Typography outside the English website: Sora SemiBold for headings, Inter for body.
 - IMPORTANT: the brand pack application boards contain TEMPLATE placeholders ("Alex Mercer", "123 Atlas Way, Providence, RI", "401 555" numbers, `northatlasstudio.com` emails). Never copy those into real deliverables — the founder is Manny DeAraujo and the service area is Eastern Massachusetts. The production sync flags these placeholder strings.
 - Avoid making the visual direction look like crypto, gaming, or abstract AI hype.
 
@@ -360,7 +368,7 @@ Content rule for this line's Reels/social content: pick at most two comment-word
 
 Messaging guardrail specific to this line: every pitch, page, and piece of content frames AI as giving the owner's existing team time back for higher-value work — never as reducing headcount or replacing staff.
 
-Do not put "AI Operations" client-facing copy on the public site until at least one paid install is complete (see `BUSINESS-BLUEPRINT.md` Core Services #4). The positioning paragraph in `BUSINESS-BLUEPRINT.md` was updated 2026-07-13 to make room for this line without touching public site copy yet.
+Superseded for the English site on 2026-12-25, when Manny approved public AI consulting and AI & Business Audit copy. Still true: don't claim completed client AI installs until one is done. Earlier rule: do not put "AI Operations" client-facing copy on the public site until at least one paid install is complete (see `BUSINESS-BLUEPRINT.md` Core Services #4). The positioning paragraph in `BUSINESS-BLUEPRINT.md` was updated 2026-07-13 to make room for this line without touching public site copy yet.
 
 ## Credential Handling Rule
 
