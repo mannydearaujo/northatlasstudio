@@ -39,15 +39,14 @@ const sourceFiles = [
 
 const requiredCopy = [
   "North Atlas Studio",
-  "local service businesses",
-  "local SEO",
-  "AI-assisted discovery",
-  "GA4",
-  "calls",
-  "quote requests",
-  "bookings",
+  "Local Service Businesses",
+  "Local SEO",
+  "AI consulting",
+  "AI & Business Audit",
+  "AI integration",
+  "Workflow automation",
   "Golden Paws",
-  "AlphaGutterCo",
+  "Alpha Seamless Gutter",
 ];
 
 const stalePatterns = [
