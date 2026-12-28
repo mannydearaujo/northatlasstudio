@@ -40,6 +40,8 @@ scripts/
 !scripts/sync-agent-docs.mjs
 !scripts/ga4-report.mjs
 !scripts/search-console-report.mjs
+!scripts/signal-watch.mjs
+!scripts/signal-watch.test.mjs
 scripts/signal-registry.json
 
 # Defensive: service-account/credential files should live outside this repo entirely
