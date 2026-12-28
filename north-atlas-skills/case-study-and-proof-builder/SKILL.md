@@ -46,7 +46,7 @@ specifically about the short-form proof block that ends up in client-facing copy
 
 Never promise rankings, map-pack placement, AI Overview inclusion, AI Mode citation, or guaranteed lead volume. Use verified facts and plain-English owner-facing recommendations. No invented lifts, revenue figures, or paraphrased "testimonials" the client never said. If the honest result is modest, write the modest version — a true "went from no tracking to 40 tracked calls a month" beats a fake "300% growth."
 
-**Logo rule:** any case study or proof asset that carries North Atlas Studio's own branding (cover page, header, footer credit) must use the Atlas compass/location mark from `assets/brand/atlas/` — never retired pre-rename assets. See `docs/brand/BRAND-GUIDE.md`.
+**Logo rule:** any case study or proof asset that carries North Atlas Studio's own branding (cover page, header, footer credit) must use the Atlas mountain mark from `assets/brand/atlas/` — never retired pre-rename assets. See `docs/brand/BRAND-GUIDE.md`.
 
 ## After this skill
 

@@ -33,9 +33,8 @@ Read `references/skill-validation-rule.md` before validating agency skills.
 
 ## Logo Rule
 
-North Atlas Studio's primary mark is the compass ring + globe grid + location pin with Atlas Blue
-north arrow (`assets/brand/atlas/atlas-mark-white.svg` for dark surfaces and
+North Atlas Studio's primary mark is the website and dashboard mountain (`assets/brand/atlas/atlas-mark-white.svg` for dark surfaces and
 `assets/brand/atlas/atlas-mark-navy.svg` for light surfaces, documented in `docs/brand/BRAND-GUIDE.md`).
 When syncing or auditing project docs, check that every North Atlas-branded surface — `index.html`
 (nav, footer), `og-image.png`, and any skill-generated deliverable (audit reports, case studies,
-offer sheets, weekly reports) — uses the Atlas mark, not retired pre-rename assets.
+offer sheets, weekly reports) — uses the exact mountain silhouette from the homepage.

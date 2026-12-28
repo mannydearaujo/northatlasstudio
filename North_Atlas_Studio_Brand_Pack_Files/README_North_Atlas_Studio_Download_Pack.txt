@@ -17,11 +17,6 @@ Included:
    - 1640x624 high-resolution upload version
    - 820x312 standard display version
 
-Brand notes:
-- Primary color: Atlas Navy #0B1D3A
-- Accent color: Atlas Blue #2563EB
-- Tagline: Websites that turn local searches into leads.
-- Service line: Web Design • Local SEO • Tracking • AI Search Readiness
-
-Production note:
-These are PNG-ready files based on the approved visual direction. Final logo production should still be recreated in true vector format for SVG, EPS, and PDF master files.
+December 27, 2026 · Use the released website mountain across all touchpoints.
+Manrope · Navy #071224 · Blue #104BEC · Charcoal #2B303A · White #FFFFFF
+See docs/brand/BRAND-GUIDE.md and assets/brand/atlas/ for the approved SVG files.

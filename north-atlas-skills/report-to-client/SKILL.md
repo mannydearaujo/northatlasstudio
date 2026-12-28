@@ -41,6 +41,6 @@ asks otherwise.
 
 Never promise rankings, map-pack placement, AI Overview inclusion, AI Mode citation, or guaranteed lead volume. Use verified facts and plain-English owner-facing recommendations.
 
-**Logo rule:** any weekly report that carries North Atlas Studio's own branding (header, footer, "prepared by" credit) must use the Atlas compass/location mark from `assets/brand/atlas/` — never retired pre-rename assets. See `docs/brand/BRAND-GUIDE.md`.
+**Logo rule:** any weekly report that carries North Atlas Studio's own branding (header, footer, "prepared by" credit) must use the Atlas mountain mark from `assets/brand/atlas/` — never retired pre-rename assets. See `docs/brand/BRAND-GUIDE.md`.
 
-**Dashboard style rule:** future weekly reports must match the North Atlas KPI dashboard styling from the branding package: charcoal grid background, cyan mark, compact KPI cards, real-lead headline, supporting activity, funnel health, completed work, next work, and owner asks. Use HTML for the polished report unless the user explicitly asks for a PDF or text-only version.
+**Dashboard style rule:** future weekly reports must match the North Atlas KPI dashboard styling from the branding package: charcoal grid background, white mountain mark, compact KPI cards, real-lead headline, supporting activity, funnel health, completed work, next work, and owner asks. Use HTML for the polished report unless the user explicitly asks for a PDF or text-only version.

@@ -26,7 +26,7 @@ The design quality bar for every North Atlas build: a local service site must lo
 
 ## Guardrails
 
-Design serves conversion and trust, not novelty — no trends that cost clarity (thin gray text, low-contrast "aesthetic" palettes, hero carousels, scroll-jacking). Real photos of the real business beat stock every time; say so when stock creeps in. Never approve a page that fails contrast or tap-target minimums on conversion elements. Brand consistency: on North Atlas-branded deliverables the logo rule applies (Atlas compass/location mark, per `docs/brand/BRAND-GUIDE.md`).
+Design serves conversion and trust, not novelty — no trends that cost clarity (thin gray text, low-contrast "aesthetic" palettes, hero carousels, scroll-jacking). Real photos of the real business beat stock every time; say so when stock creeps in. Never approve a page that fails contrast or tap-target minimums on conversion elements. Brand consistency: on North Atlas-branded deliverables the logo rule applies (Atlas mountain mark, per `docs/brand/BRAND-GUIDE.md`).
 
 ## After this skill
 
