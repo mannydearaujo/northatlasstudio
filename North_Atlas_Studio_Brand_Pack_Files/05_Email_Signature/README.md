@@ -10,9 +10,9 @@ Files:
 - `email-signature-banner.svg` - small branded banner, 600x150, for places where a banner is useful.
 - `email-signature-banner.png` - PNG export of the small banner, safer for email clients than SVG.
 
-The HTML signature uses the public Atlas mark URL:
+The HTML signature uses the local mountain asset for preview. Insert the image directly in an email client until a public update is approved:
 
-`https://www.northatlasstudio.com/assets/brand/atlas/atlas-mark-navy.svg`
+`../../assets/brand/atlas/atlas-mark-navy.svg`
 
 If the SVG does not render in a specific email client, use the text-only signature or replace the image
 with a hosted PNG profile/logo asset.
@@ -25,8 +25,8 @@ email client, upload/insert the PNG directly or host it at a public URL and repl
 
 Brand slogan:
 
-`Websites that turn local searches into leads.`
+`Find out where you’re losing customers and time.`
 
 Brand service line:
 
-`Web Design · Local SEO · Tracking · AI Search Readiness`
+`AI consulting · Implementation · Training · Websites`

@@ -6,15 +6,6 @@ Included files:
 03_North_Atlas_Studio_Brand_Applications.png
 04_North_Atlas_Studio_Digital_Social_Applications.png
 
-Brand direction:
-Premium, modern, strategic digital studio brand.
-Core offer: websites, local SEO, tracking, and AI search readiness.
-Tagline: Websites that turn local searches into leads.
-
-Recommended next production step:
-Use these boards as the approved visual direction, then recreate the final logo files in true vector format:
-- SVG
-- PDF
-- EPS
-- PNG transparent
-- favicon/app icon sizes
+December 27, 2026 · Use the released website mountain across all touchpoints.
+Manrope · Navy #071224 · Blue #104BEC · Charcoal #2B303A · White #FFFFFF
+See docs/brand/BRAND-GUIDE.md and assets/brand/atlas/ for the approved SVG files.

@@ -1,62 +1,21 @@
-# North Atlas Studio — Brand Guide v2
+# North Atlas Studio · Brand guide v3
 
-_Supersedes the v1 guide after the 2026-07-05 rename. Source of truth: the
-board images in `North_Atlas_Studio_Brand_Pack/` at the repo root._
+Approved December 27, 2026. One identity across both website languages, the CRM and every studio deliverable.
 
+## Mountain mark
 
-> **English website, 2026-12-26 redesign:** uses the white mountain mark, Manrope type, navy `#071224` and blue `#104BEC` (`styles/studio.css`, `assets/site/`). The compass system below still covers the Portuguese pages and other deliverables.
+Use the exact two-peak mountain from the December 26 website and the private dashboard, viewBox `0 0 50 36`. Use `assets/brand/atlas/atlas-mark-white.svg` on dark surfaces and `atlas-mark-navy.svg` on light surfaces. The app tile is `assets/site/icon.svg`. Apply the same silhouette to both languages, dashboards, reports, proposals, social exports and signatures. Keep the mark proportional and clear of other elements.
 
-## Brand idea
-**Strategic · Data-Driven · Local-First · Future-Ready.**
+The canonical path is the homepage’s `#mountain` symbol. Keep both peaks, their spacing and the 50 × 36 viewBox. The dashboard renders the light-surface version in charcoal #2B303A. The compatibility filename `atlas-mark-navy.svg` now holds that version. The square favicon and its 512px export mirror the website files. Use that tile only for app, browser and avatar contexts.
 
-North Atlas Studio should feel like a premium, modern, strategic digital studio for local service
-businesses — clarity, measurement, and forward motion. Tagline: **Websites that turn local searches
-into leads.** Services line: Web Design · Local SEO · Tracking · AI Search Readiness.
+Allow at least one capital N of clear space for a lockup. Keep the standalone mark at least 24 px wide. Never stretch, crop the peaks, add glow, rotate or substitute initials. On busy backgrounds place the mark on a plain field. Embed the SVG in portable reports. Use a raster export where email software requires it.
 
-## Logo
-Compass ring (open at the top) + lower-hemisphere globe grid + location pin, with an Atlas Blue
-north arrow. Vector recreations (per the pack's "recreate in true vector" instruction) live in
-`assets/brand/atlas/`:
+## Color and type
 
-| File | Use |
-|---|---|
-| `atlas-mark-white.svg` | Mark on Atlas Navy / dark backgrounds (site nav, footer) |
-| `atlas-mark-navy.svg` | Mark on white / light backgrounds (docs, letterhead) |
-| `favicon.svg` | Navy rounded-tile app icon (browser favicon) |
-| `favicon-512.png` | Apple touch icon / raster app icon |
+Use Manrope on the English site and CRM. Website navy #071224, blue #104BEC and white form the main palette. The dashboard uses cool gray, off-white panels and small blue accents. Previous report layouts and Portuguese pages may retain Sora and Inter with the new mark. Use white on deep blue.
 
-Usage rules (per pack page 2): keep clear space equal to the "N" height, minimum 120px wordmark /
-24px icon digital, don't stretch, recolor, rotate, add effects, crowd, alter the icon, or place on
-busy backgrounds. Approved backgrounds: White, Atlas Navy, Atlas Blue.
+## Applications
 
-Old pre-rename assets in `assets/brand/svg/` and `assets/brand/png/` are retired and removed —
-never reference them in new work.
+Current exports live in `North_Atlas_Studio_Brand_Pack_Files/`. The English site uses `assets/site/social-card.jpg`. The Portuguese pages use `og-image.png`. Maintain the same mark in report, audit, signature, proposal and case study templates. Do not copy example people or unverified contact details. Preserve client logos and evidence screenshots.
 
-## Colors
-| Token | Hex | Use |
-|---|---:|---|
-| Atlas Navy | `#0B1D3A` | Primary background, dark surfaces |
-| Atlas Blue | `#2563EB` | CTAs, accents, north arrow, links |
-| Slate | `#475569` | Secondary text on light backgrounds |
-| Stone | `#E2E8F0` | Light surfaces, dividers |
-| White | `#FFFFFF` | Text on navy/blue, light backgrounds |
-
-Site-derived tones (cards, lines, muted text) live as tokens in `styles/atlas-brand.css` (the
-`--nas-*` var names are kept for backwards compatibility). Text on Atlas Blue is always white —
-navy-on-blue fails WCAG contrast.
-
-## Typography
-- Headings: **Sora SemiBold** (Google Fonts). Modern. Geometric. Confident.
-- Body: **Inter** Regular. Clean, readable, optimized for digital.
-
-## Motifs
-Dotted world-map texture, rising blue chart line with location-pin marker, compass/direction cues.
-Use sparingly; avoid crypto/gaming/abstract-AI-hype styling.
-
-## Guardrail
-The brand-pack application boards (business card, letterhead, email signature) contain TEMPLATE
-placeholder people and contact details — a fictional "founder & strategy lead" persona, a made-up
-Providence RI street address, and 401-prefix phone numbers. Never copy those into real
-deliverables. The founder is Manny de Araujo; the service area is Greater Boston, MetroWest, and
-Southcoast Massachusetts. `scripts/production-sync.mjs` flags those placeholder strings as stale
-patterns.
+The English site leads with consulting. Describe the problem and the work performed. Obtain permission before naming clients or claiming results.
