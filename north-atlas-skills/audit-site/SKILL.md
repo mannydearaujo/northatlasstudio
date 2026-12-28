@@ -137,7 +137,7 @@ is not the client-facing offer itself, and it should read like internal notes, n
 ### Step 8 — Generate the branded KPI dashboard report
 Produce a **single self-contained HTML file** using `assets/report-template.html` as the shell. The
 template carries the approved North Atlas KPI dashboard style from the branding package:
-charcoal/navy dashboard background, Atlas compass mark, glowing dashboard cards, compact score KPIs, and
+charcoal/navy dashboard background, Atlas mountain mark, glowing dashboard cards, compact score KPIs, and
 detailed panels for strengths, weaknesses, corrections needed, and suggested pricing. Fill in every
 `{{PLACEHOLDER}}`. Save as `ai-search-audit-[business-slug].html` and tell the user the file path plus
 a one-paragraph summary of the headline score, the top 3 fixes, and the suggested price band.
@@ -147,7 +147,7 @@ draft. The HTML dashboard is the default format for all future North Atlas audit
 internal — do not soften or omit findings to make them "client-safe"; that translation happens in
 `offer-sheet-builder`, not here.
 
-**Logo rule:** the header logo in `assets/report-template.html` is the Atlas compass/location
+**Logo rule:** the header logo in `assets/report-template.html` is the Atlas mountain
 mark from `assets/brand/atlas/`. Never replace it with a
 square/rounded-tile badge or a single-letter placeholder — see `docs/brand/BRAND-GUIDE.md`. If you
 copy this template elsewhere, copy the SVG mark with it.

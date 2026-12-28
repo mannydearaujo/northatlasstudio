@@ -1,22 +1,8 @@
 # North Atlas Studio
 
-Conversion-focused static website for North Atlas Studio, a practical website,
-local SEO, AI-assisted discovery readiness, and lead tracking agency for local
-service businesses.
+North Atlas Studio helps local service owners identify lost time and customers, implement a practical fix and train their team. The English site leads with AI consulting and the AI & Business Audit. The website audit is separate.
 
-The homepage positions North Atlas Studio around websites that turn local
-searches into calls, quote requests, and bookings, measured with GA4 lead
-tracking.
-
-Static multi-page site with no build step: `index.html` plus `about/`,
-`services/` (three service sub-pages), `faq/`, `contact/`, `who-we-help/`,
-`website-optimization-process/`, `free-site-audit/`,
-`service-area/eastern-massachusetts/`, and a full Brazilian Portuguese route
-tree under `pt/` with localized slugs and reciprocal hreflang. Deployed with
-GitHub Pages from the `main` branch.
-The landing page follows the brand pack's Digital & Social Applications layout:
-dark Atlas Navy hero, white feature strip, Atlas Blue CTA, and clean white
-sections without the older grid-line background.
+The static site includes 14 English and 12 Portuguese routes. Use `styles/studio.css` and `assets/site/` for English pages. The two languages and the dashboard share the mountain mark. See `docs/brand/BRAND-GUIDE.md`. Keep client records and internal planning files out of the public repo.
 
 ## Develop
 Just open `index.html` in a browser — no build step.
@@ -101,8 +87,7 @@ Brazilian Portuguese. Internal notes may remain in English unless Manny asks
 otherwise. Use a formal owner-friendly tone built around "sua empresa" and name
 North Atlas Studio as the provider/sender.
 
-Use `styles/atlas-brand.css` as the shared style source for the landing page
-and report/audit templates. Self-contained reports can inline the same tokens,
+Use `styles/atlas-brand.css` for existing Portuguese pages and report templates. Self-contained reports can inline the same tokens,
 but the visual system should stay uniform project-wide.
 
 ## Tracking Rule

@@ -36,7 +36,7 @@ and name North Atlas Studio as the sender/provider.
 
 Never promise rankings, map-pack placement, AI Overview inclusion, AI Mode citation, or guaranteed lead volume — the no-guarantee block from the offer stack is mandatory on every sheet. Keep it client-safe: no internal pricing strategy, margin reasoning, or audit minutiae. One page means one page.
 
-**Logo rule:** any offer sheet, proposal, or pitch summary that carries North Atlas Studio's own branding must use the Atlas compass/location mark from `assets/brand/atlas/` — never retired pre-rename assets. See `docs/brand/BRAND-GUIDE.md`.
+**Logo rule:** any offer sheet, proposal, or pitch summary that carries North Atlas Studio's own branding must use the Atlas mountain mark from `assets/brand/atlas/` — never retired pre-rename assets. See `docs/brand/BRAND-GUIDE.md`.
 
 ## After this skill
 

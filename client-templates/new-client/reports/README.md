@@ -8,7 +8,7 @@ The detailed audit dashboard belongs in `audit/` and is for Manny's diagnostic,
 pricing, and scope decisions only.
 
 Default polished deliverables should use North Atlas Studio's KPI dashboard HTML
-style from the branding package: charcoal/navy dashboard background, Atlas compass
+style from the branding package: charcoal/navy dashboard background, Atlas mountain
 mark, compact KPI cards, and plain-English panels for results, strengths,
 weaknesses, corrections needed, and next steps. Use PDF exports only when a
 client specifically needs an attachment or print-ready copy.

@@ -1,6 +1,6 @@
 # North Atlas Studio - Agent Operating Guide
 
-Last reviewed: 2026-12-25
+Last reviewed: 2026-12-27
 
 This file is the shared project memory for AI assistants working on North Atlas Studio. `AGENTS.md` is generated from this file; after editing this file, run `node scripts/sync-agent-docs.mjs`.
 
@@ -92,15 +92,7 @@ work; reserve questions for points that would otherwise force a guess that's exp
 
 ## Project Snapshot
 
-North Atlas Studio is the business side of Manny DeAraujo's consulting for local service businesses. Since 2026-12-25 its goals lead with consulting and AI systems implementation, supported by websites, local SEO, AI-assisted discovery readiness, and lead tracking. The public site still leads with websites and local SEO until Manny approves new copy.
-
-Public site promise: websites that turn local searches into leads.
-
-Public positioning to preserve until Manny approves a change:
-
-> North Atlas Studio builds and improves websites for local service businesses, structures them for Google, local SEO, and AI-assisted discovery, then tracks real lead actions in GA4 so owners can see what is actually generating calls, quotes, and bookings.
-
-The business is not a generic marketing shop, vague AI agency, ranking-guarantee SEO service, vanity-metric reporting service, or design-only studio. Never promise a #1 ranking, guaranteed Google placement, local pack placement, AI Overview inclusion, AI Mode citation, or guaranteed AI answer placement.
+North Atlas Studio leads with consulting and practical AI systems for local service owners. Diagnose one costly problem, try the simplest useful fix, teach the team and verify what changed. Website work, local SEO and lead tracking support this service. Never guarantee search placement, AI inclusion, hours saved or revenue.
 
 ## Source Of Truth Order
 
@@ -120,7 +112,7 @@ When production-facing strategy changes, update `BUSINESS-BLUEPRINT.md` in the s
 ## Repo Shape
 
 - `index.html` - production homepage. The site is multi-page: `about/`, `services/` (three service sub-pages), `faq/`, `contact/`, `who-we-help/`, `website-optimization-process/`, `free-site-audit/`, `service-area/eastern-massachusetts/`, plus a full Brazilian Portuguese tree under `pt/` with localized slugs, reciprocal hreflang, and matching schema.
-- `robots.txt` and `sitemap.xml` - crawl and sitemap metadata (sitemap lists all 24 indexable EN + PT pages).
+- `robots.txt` and `sitemap.xml` - crawl and sitemap metadata (sitemap lists all 26 indexable EN + PT pages).
 - `og-image.png` - social preview image.
 - `assets/brand/` - approved SVG, PNG, and mockup brand assets.
 - `client-templates/` - tracked reusable private-client workspace templates.
@@ -165,7 +157,7 @@ That script checks:
 - Google Search Console: the HTTPS URL-prefix property `https://www.northatlasstudio.com/` is verified as of 2026-07-07. Chrome/Search Console showed successful verification by HTML file, HTML tag, and Google Analytics; the old `http://www.northatlasstudio.com/` property was removed from the account. Root verification files `google43697d4e4131ee21.html` and `google18038ce1f52d5cfa.html` remain tracked, and the HTML meta verification token `thEPkSWpGlUy5tHTng0ZGTCb6wVoXkBwHeN4rC2u6iQ` belongs on the canonical homepage only.
 - Contact form posts to Formspree endpoint `https://formspree.io/f/xbdvwyka` with inline success/error states; footer keeps a `mailto:` fallback link.
 - Future upgrade: branded email such as `hello@northatlasstudio.com`.
-- Header includes an English/Portuguese language switcher for English-speaking and Brazilian Portuguese-speaking local business owners. This is a usability/sales layer, not a full Portuguese SEO route yet.
+- Header includes an English/Portuguese language switcher for English-speaking and Brazilian Portuguese-speaking local business owners. The Portuguese routes are indexed separately in the sitemap.
 
 Redesign (published 2026-12-26 with Manny's approval):
 
@@ -191,24 +183,14 @@ Current homepage structure:
 
 ## Brand Rules
 
-Use the approved North Atlas Studio brand system:
+Use the exact two-peak mountain from the December 26 website and the private dashboard, viewBox `0 0 50 36`. Use `assets/brand/atlas/atlas-mark-white.svg` on dark surfaces and `atlas-mark-navy.svg` on light surfaces. The app tile is `assets/site/icon.svg`. Apply the same silhouette to both languages, dashboards, reports, proposals, social exports and signatures. Keep the mark proportional and clear of other elements.
 
-- Brand source of truth: `North_Atlas_Studio_Brand_Pack/` boards (identity system, logo usage, applications). Brand words: Strategic · Data-Driven · Local-First · Future-Ready.
-- Feel: premium, modern, strategic digital studio — clear, measured, direct, practical.
-- Public landing page visual direction: match the Digital & Social Applications board — dark Atlas Navy hero, white feature strip, compact uppercase nav, bright Atlas Blue CTA, atlas/map/pin growth graphic, and clean white content sections. Do not bring back the older grid-line website background on the public page.
-- English website since the 2026-12-26 redesign: white mountain mark (`assets/site/icon.svg`), Manrope type, near-black navy `#071224`, blue `#104BEC`. The compass logo and Sora/Inter below still apply to Portuguese pages and other deliverables.
-- Logo: compass ring + globe grid + location pin with Atlas Blue north arrow. Vector recreations live in `assets/brand/atlas/` (`atlas-mark-white.svg` for dark backgrounds, `atlas-mark-navy.svg` for light, `favicon.svg`/`favicon-512.png` navy app-icon tile). Old pre-rename assets in `assets/brand/svg|png` are retired and removed — do not reference them.
-- Logo usage per the pack: keep clear space (height of the "N"), don't stretch, recolor, rotate, add effects, or place on busy backgrounds.
-- This rule applies everywhere the North Atlas Studio mark appears: `index.html` (nav + footer), favicon/apple-touch-icon, `og-image.png`, and any skill-generated deliverable (audit reports, case studies, offer sheets, weekly reports). Never a placeholder square-tile-with-letter badge.
-- Main colors: Atlas Navy `#0B1D3A`, Atlas Blue `#2563EB`, Slate `#475569`, Stone `#E2E8F0`, White `#FFFFFF`. Site derives darker navy card tones from Atlas Navy (see `styles/atlas-brand.css` tokens). Text on Atlas Blue buttons is always white (navy-on-blue fails contrast).
-- Typography outside the English website: Sora SemiBold for headings, Inter for body.
-- IMPORTANT: the brand pack application boards contain TEMPLATE placeholders ("Alex Mercer", "123 Atlas Way, Providence, RI", "401 555" numbers, `northatlasstudio.com` emails). Never copy those into real deliverables — the founder is Manny DeAraujo and the service area is Eastern Massachusetts. The production sync flags these placeholder strings.
-- Avoid making the visual direction look like crypto, gaming, or abstract AI hype.
+Follow `docs/brand/BRAND-GUIDE.md`. Use Manrope with navy #071224 and blue #104BEC on the English site. Keep the dashboard’s cool gray surfaces. Do not reuse obsolete logos, template contact details or fictional proof.
 
 ## Report And Audit Format
 
 Future North Atlas audits and reports should use the approved KPI dashboard styling from
-the branding package by default: charcoal/navy dashboard background, Atlas compass mark, glowing dashboard
+the branding package by default: charcoal/navy dashboard background, Atlas mountain mark, glowing dashboard
 cards, compact KPI scores, and owner-friendly panels for strengths, weaknesses, corrections needed,
 real leads, and next actions.
 
@@ -356,7 +338,9 @@ Every client page should serve one of four jobs:
 
 Use semantic HTML. Buttons should be buttons, links should be links, forms should be labeled, headings should be hierarchical, and important content should be visible and stable.
 
-## AI Operations Service Line
+## AI Operations Service Line · historical proposals
+
+The Q1 weekly plan supersedes the July tools and channel choices below. Use approved, client-owned systems only when an audit shows the need.
 
 Added 2026-07-13, planning stage. North Atlas is adding a fourth core service line — practical AI automation installed inside a client's existing tools (reports, missed-call/lead capture, review and invoice follow-up) — documented in full in `BUSINESS-BLUEPRINT.md` (Core Services #4, Offer Stack, Sales Motion/WhatsApp) and in the internal planning doc `ai-consulting-offer-plan.html` (gitignored, not deployed).
 
@@ -390,7 +374,7 @@ makes the underlying principle explicit and extends it forward to client automat
   permissions, verify ownership, don't claim historical data without access) extends to any new
   automation credential the same way it already governs GA4/GTM/Search Console access.
 
-## AI-Native Operating Loop
+## AI-Native Operating Loop · historical setup, verify before use
 
 Added 2026-07-21. North Atlas Studio is closing its own capture → curate → store → execute → experience → signal loop internally before externalizing the AI Operations line to clients — you don't sell a system you haven't proven on yourself. Full phased plan (Phase 0 bootstrap through Phase 6 externalize) lives in the vault's `01-projects/north-atlas-studio/HANDOFF.md`.
 
@@ -400,7 +384,7 @@ Status as of 2026-07-21:
 - **Execute:** full for the audit-lead chain specifically (see Phase 2 below, built 2026-07-22); other skill chains still mostly invoked by hand.
 - **Capture:** built and live as of 2026-07-22. `inbox-pull` connects to `northatlasstudio@gmail.com` (re-verified each run via a sent-message header check — a 2026-07-21 check caught it pointed at Golden Paws' inbox instead, so this check is load-bearing, not optional) and pulls new items into `01-projects/north-atlas-studio/INBOX.md`.
 - **Curate:** built and live as of 2026-07-22. `inbox-file` files captured items into `TASKS.md`/`CURRENT-STATE.md`, discards noise, and flags most triggers (a prospect reply, a client question) as needing Manny's go-ahead — **except** a recognized Free Site Audit form submission, which it hands to `north-atlas-audit-lead-autodraft` automatically (see Phase 2).
-- **Phase 2 (audit-lead auto-draft):** built and proven with a real lead 2026-07-22. The Free Site Audit form (`formspree.io/f/xbdvwyka`) notifies `mannydearaujo@gmail.com`; a Gmail filter there (matched by **Subject**, not sender, to avoid ever mixing in Alpha Gutter's separate Formspree form) forwards just that notification to `northatlasstudio@gmail.com`, where capture/curate pick it up. `north-atlas-audit-lead-autodraft` runs `audit-site` → `offer-sheet-builder` → `case-study-and-proof-builder` → `de-ai-copy` on the submitted website and files a draft offer pack under `clients/prospecting/` for Manny's review. It only ever drafts — sending anything to the prospect stays a fully separate, manual, explicitly-approved step. Guards against auditing an unrelated real business if the submission looks like test/placeholder data (caught once during testing — a fake submission used a real pizza restaurant's URL as a placeholder). **First real lead processed 2026-07-22**: "So Clean of Woburn," scored 71/100 (Developing), draft offer pack at `clients/prospecting/2026-07-22-so-clean/offer-so-clean-2026-07-22.html` — awaiting Manny's review, unsent.
+- **Phase 2 (audit-lead auto-draft):** built and exercised with a test 2026-07-22. The Free Site Audit form (`formspree.io/f/xbdvwyka`) notifies `mannydearaujo@gmail.com`; a Gmail filter there (matched by **Subject**, not sender, to avoid ever mixing in Alpha Gutter's separate Formspree form) forwards just that notification to `northatlasstudio@gmail.com`, where capture/curate pick it up. `north-atlas-audit-lead-autodraft` runs `audit-site` → `offer-sheet-builder` → `case-study-and-proof-builder` → `de-ai-copy` on the submitted website and files a draft offer pack under `clients/prospecting/` for Manny's review. It only ever drafts — sending anything to the prospect stays a fully separate, manual, explicitly-approved step. Guards against auditing an unrelated real business if the submission looks like test/placeholder data (caught once during testing — a fake submission used a real pizza restaurant's URL as a placeholder). **Corrected August 1 · Manny’s own test, exclude from proof and follow-up**: "So Clean of Woburn," scored 71/100 (Developing), draft offer pack at `clients/prospecting/2026-07-22-so-clean/offer-so-clean-2026-07-22.html` — awaiting Manny's review, unsent.
 - **`north-atlas-audit-lead-watch`** (built 2026-07-22, retuned same day): a narrow companion to the daily capture/curate sweep — checks only for new Formspree Free Site Audit notifications (ignores everything else in the inbox) and hands off to `north-atlas-audit-lead-autodraft` immediately, so a fresh prospect doesn't wait until next-day 6 AM. Runs every **15 minutes** (`com.northatlasstudio.audit-lead-watch`, `StartInterval: 900`) — Manny asked for faster-than-hourly on 2026-07-22.
 - **`north-atlas-pipeline-smoke-test`** (added 2026-07-23, prompted by reviewing Ryan Carson/Untangle's end-to-end signup-test pattern): a daily health check for this whole chain — submits a clearly-marked, harmless synthetic submission through the real Formspree form, then confirms on a later run that it was captured and correctly declined as test data by `north-atlas-audit-lead-autodraft`'s existing guardrail. Catches silent breakage (a broken Gmail filter, a dead webhook) before it costs a real lead, without ever risking a real audit running against an unrelated business. Not yet scheduled via launchd — see `TASKS.md`.
 - **Instant-results email (added 2026-07-22):** a third, lighter output alongside the internal audit dashboard and the priced offer sheet — score/band + 2-3 top findings + strengths, no price, no specific package, a line noting a personalized follow-up is coming. Manny decided this tier is **policy-approved to send without per-email review** (unlike the offer sheet, which always needs explicit review). Mechanically it still lands as a Gmail draft, not a sent email: the connected Gmail tool has no send action, only `create_draft` — confirmed twice, including after Manny re-authorized the connector specifically looking for a send scope. So today this means "auto-drafted, one click to send," not literally zero-touch; revisit the moment real send capability exists. Content rules: `north-atlas-audit-lead-autodraft`'s `references/instant-results-email.md` (EN + pt-BR templates).
@@ -413,22 +397,11 @@ When picking up this thread in a future session: check `01-projects/north-atlas-
 
 ## Active Priorities
 
-Direction set by Manny on 2026-12-25: the agency's goals lead with **consulting and AI systems implementation** for
-local service businesses. The current goals, dates and decision rules are in `90-day-rollout-plan.md` (local file).
+Follow the latest approved weekly plan in the private vault and `90-day-rollout-plan.md`. Personal introductions come first. Limit website outreach to the existing approved test. Each send still requires Manny’s approval. Keep the CRM as a prototype while demand and delivery are being tested. Do not build new tools until a founding audit leads to paid work and a demonstrated need.
 
-Order of work:
+For the AI & Business Audit, get written sharing permission before intake or booking. Keep recording, AI and testimonial choices separate. Use a 60-minute call and deliver an unpriced plan by the next business day. Quote any requested implementation separately. Treat older campaign, tooling and instant-send instructions as historical. Verify live status before relying on any watcher.
 
-1. **Consult:** run the founding audits with `clients/founding-audit-kit/` and `audit-operations`.
-2. **Implement:** turn a plan into a paid fix, then install, test, hand over and measure it.
-3. **Teach:** train the owner's team when they would rather run it themselves.
-4. **Support:** websites, local SEO and lead tracking for current clients, and wherever an audit shows that is the fix.
-
-Don't build new automations, landing pages or tools until a founding audit leads to a paid fix. Cold outreach and
-scraped lead lists stay off unless Manny restarts them.
-
-This is an internal change. Prices, the public website copy, and the rule against public "AI Operations" copy before
-one completed paid install stay as they are until Manny approves a change. The skill library is already built; don't
-rebuild it.
+Both English routes passed Gmail and GA4 checks on December 27. Follow `clients/founding-audit-kit/README.md` and its private verification log. Handle business requests manually, separately from website autodrafts. Count only `generate_lead` for form completions. Exclude synthetic checks, forwarded duplicates and the companion `contact_form_submit`. Do not infer sharing permission from form data. Keep Portuguese founding delivery on hold until aligned and reviewed.
 
 ## Editing Guidance
 
