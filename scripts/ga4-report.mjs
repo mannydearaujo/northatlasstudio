@@ -168,6 +168,29 @@ async function runReport(propertyId, accessToken, days, eventNames) {
     };
   }
 
+  // Ignore the four explicitly tagged North Atlas intake checks. A retest in
+  // the same browser session can inherit the first campaign's attribution.
+  if (propertyId === "544258578") {
+    const excludeIntakeChecks = {
+      notExpression: {
+        filter: {
+          fieldName: "sessionCampaignName",
+          inListFilter: {
+            values: [
+              "nas_intake_1227_business",
+              "nas_intake_1227_site",
+              "nas_intake_1227_forward",
+              "nas_intake_1227_website_retest",
+            ],
+          },
+        },
+      },
+    };
+    body.dimensionFilter = body.dimensionFilter
+      ? { andGroup: { expressions: [body.dimensionFilter, excludeIntakeChecks] } }
+      : excludeIntakeChecks;
+  }
+
   // Mirror Alpha's saved GA4 report, including when a caller requests all events.
   if (propertyId === "538277590") {
     const excludeTests = {
