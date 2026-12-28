@@ -10,12 +10,11 @@ Files:
 - `email-signature-banner.svg` - small branded banner, 600x150, for places where a banner is useful.
 - `email-signature-banner.png` - PNG export of the small banner, safer for email clients than SVG.
 
-The HTML signature uses the local mountain asset for preview. Insert the image directly in an email client until a public update is approved:
+The HTML signature uses the PNG logo on the live site, because Gmail does not show SVG images:
 
-`../../assets/brand/atlas/atlas-mark-navy.svg`
+`https://www.northatlasstudio.com/assets/site/icon-512.png`
 
-If the SVG does not render in a specific email client, use the text-only signature or replace the image
-with a hosted PNG profile/logo asset.
+Keep that file on the site, or the logo disappears from sent emails.
 
 The small banner is intentionally separate from the default signature. Use it sparingly; cold outreach
 usually performs better with the lighter text-and-mark signature.
