@@ -15,7 +15,9 @@
     "ga4-report": "node scripts/ga4-report.mjs",
     "check:ga4-report-tool": "node --check scripts/ga4-report.mjs",
     "search-console-report": "node scripts/search-console-report.mjs",
-    "check:search-console-report-tool": "node --check scripts/search-console-report.mjs"
+    "check:search-console-report-tool": "node --check scripts/search-console-report.mjs",
+    "signal-watch": "bash bin/run-signal-watch.sh",
+    "test:signal-watch": "node --test scripts/signal-watch.test.mjs"
   },
   "engines": {
     "node": ">=18"
