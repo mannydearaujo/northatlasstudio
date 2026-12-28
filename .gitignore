@@ -40,7 +40,7 @@ scripts/
 !scripts/sync-agent-docs.mjs
 !scripts/ga4-report.mjs
 !scripts/search-console-report.mjs
-!scripts/signal-registry.json
+scripts/signal-registry.json
 
 # Defensive: service-account/credential files should live outside this repo entirely
 # (e.g. ~/.secrets/), but ignore them here too in case a copy ever lands in-tree.
@@ -57,9 +57,10 @@ clients/
 # Client site repos living alongside the agency repo (own git remotes)
 alpha-gutter/
 
-# Keep shared agency skill library portable and trackable
-!north-atlas-skills/
-!north-atlas-skills/**
+# Internal agency documents — this repo is public, never commit these
+north-atlas-skills/
+client-templates/
+weekly-report-template*.md
 
 # Brand pack archive — folder is tracked, zip is redundant
 North_Atlas_Studio_Brand_Pack.zip
@@ -79,3 +80,18 @@ demo-ai-ops-landing.html
 
 # Ayer, MA AI workshop planning — internal go-to-market pilot, keep local, never deploy
 ayer-workshop/
+
+# Business strategy and internal documents, by name
+/strategy/
+/internal/
+/business/
+*-strategy*.md
+*-pricing*.md
+*business-plan*
+*offer-stack*
+*proposal*.md
+*.docx
+*.xlsx
+*.pptx
+*.csv
+CLAUDE.local.md
