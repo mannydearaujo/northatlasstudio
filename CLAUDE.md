@@ -401,6 +401,8 @@ Follow the latest approved weekly plan in the private vault and `90-day-rollout-
 
 For the AI & Business Audit, get written sharing permission before intake or booking. Keep recording, AI and testimonial choices separate. Use a 60-minute call and deliver an unpriced plan by the next business day. Quote any requested implementation separately. Treat older campaign, tooling and instant-send instructions as historical. Verify live status before relying on any watcher.
 
+Both English routes passed Gmail and GA4 checks on December 27. Follow `clients/founding-audit-kit/README.md` and its private verification log. Handle business requests manually, separately from website autodrafts. Count only `generate_lead` for form completions. Exclude synthetic checks, forwarded duplicates and the companion `contact_form_submit`. Do not infer sharing permission from form data. Keep Portuguese founding delivery on hold until aligned and reviewed.
+
 ## Editing Guidance
 
 - Keep copy direct, credible, and non-hypey.
