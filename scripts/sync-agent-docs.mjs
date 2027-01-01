@@ -1,49 +1,28 @@
 #!/usr/bin/env node
 
+// AGENTS.md is the shared instruction file for Claude and Codex. CLAUDE.md only imports it.
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const root = path.resolve(__dirname, "..");
-const checkOnly = process.argv.includes("--check");
-
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const claudePath = path.join(root, "CLAUDE.md");
 const agentsPath = path.join(root, "AGENTS.md");
+const importLine = "@AGENTS.md\n";
 
-function read(filePath) {
-  return fs.readFileSync(filePath, "utf8");
+if (!fs.existsSync(agentsPath)) {
+  console.error("AGENTS.md is missing. It holds the shared instructions.");
+  process.exit(1);
 }
 
-function buildAgentsDoc(claudeDoc) {
-  return [
-    "<!--",
-    "Generated from CLAUDE.md by scripts/sync-agent-docs.mjs.",
-    "Edit CLAUDE.md, then run: node scripts/sync-agent-docs.mjs",
-    "-->",
-    "",
-    claudeDoc.trimEnd(),
-    "",
-  ].join("\n");
+if (!fs.existsSync(claudePath) && !process.argv.includes("--check")) {
+  fs.writeFileSync(claudePath, importLine);
 }
 
-const claudeDoc = read(claudePath);
-const expectedAgentsDoc = buildAgentsDoc(claudeDoc);
-const currentAgentsDoc = fs.existsSync(agentsPath) ? read(agentsPath) : "";
-const isSynced = currentAgentsDoc === expectedAgentsDoc;
-
-if (checkOnly) {
-  if (!isSynced) {
-    console.error("AGENTS.md is not synced with CLAUDE.md. Run `node scripts/sync-agent-docs.mjs`.");
-    process.exit(1);
-  }
-
-  console.log("AGENTS.md is synced with CLAUDE.md.");
-  process.exit(0);
+// Never overwrite CLAUDE.md: someone may have added a rule there by mistake.
+if (!fs.existsSync(claudePath) || fs.readFileSync(claudePath, "utf8") !== importLine) {
+  console.error("CLAUDE.md must contain only `@AGENTS.md`. Move any other text into AGENTS.md.");
+  process.exit(1);
 }
 
-if (!isSynced) {
-  fs.writeFileSync(agentsPath, expectedAgentsDoc);
-}
-
-console.log(isSynced ? "AGENTS.md is already synced." : "AGENTS.md synced from CLAUDE.md.");
+console.log("CLAUDE.md loads AGENTS.md.");

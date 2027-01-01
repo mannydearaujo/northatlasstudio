@@ -66,34 +66,12 @@ function write(filePath, contents) {
   fs.writeFileSync(filePath, contents);
 }
 
-function buildAgentsDoc() {
-  if (!fs.existsSync(paths.claude)) return "";
-
-  return [
-    "<!--",
-    "Generated from CLAUDE.md by scripts/sync-agent-docs.mjs.",
-    "Edit CLAUDE.md, then run: node scripts/sync-agent-docs.mjs",
-    "-->",
-    "",
-    read(paths.claude).trimEnd(),
-    "",
-  ].join("\n");
-}
-
-function syncAgentDocs() {
-  const expectedAgentsDoc = buildAgentsDoc();
-  if (!expectedAgentsDoc) {
-    return {
-      isSynced: true,
-      nextAgentsDoc: "",
-    };
-  }
-
-  const currentAgentsDoc = fs.existsSync(paths.agents) ? read(paths.agents) : "";
-
+// AGENTS.md is the shared instruction file. CLAUDE.md must only import it.
+function checkAgentDocs() {
   return {
-    isSynced: currentAgentsDoc === expectedAgentsDoc,
-    nextAgentsDoc: expectedAgentsDoc,
+    isSynced: fs.existsSync(paths.agents)
+      && fs.existsSync(paths.claude)
+      && read(paths.claude) === "@AGENTS.md\n",
   };
 }
 
@@ -410,14 +388,14 @@ const guardrailFindings = runGuardrails();
 const currentBlueprint = read(paths.blueprint);
 const syncedBlueprint = updateBlueprint(currentBlueprint, snapshot);
 const isSynced = currentBlueprint === syncedBlueprint;
-const agentDocs = syncAgentDocs();
+const agentDocs = checkAgentDocs();
 const skillMirrorFindings = checkAgencySkillMirrors();
 
 if (checkOnly) {
   if (!isSynced || !agentDocs.isSynced || skillMirrorFindings.length || guardrailFindings.length || missingRequiredCopy.length) {
     console.error("Production sync check failed.");
     if (!isSynced) console.error("- BUSINESS-BLUEPRINT.md is not synced with production files.");
-    if (!agentDocs.isSynced) console.error("- AGENTS.md is not synced with CLAUDE.md.");
+    if (!agentDocs.isSynced) console.error("- CLAUDE.md must contain only `@AGENTS.md`. Move other text into AGENTS.md.");
     for (const finding of skillMirrorFindings) console.error(`- agency skill mirror drift: ${finding}`);
     for (const finding of guardrailFindings) console.error(`- ${finding}`);
     for (const phrase of missingRequiredCopy) console.error(`- index.html is missing required positioning phrase: ${phrase}`);
@@ -433,7 +411,8 @@ if (!isSynced) {
 }
 
 if (!agentDocs.isSynced) {
-  write(paths.agents, agentDocs.nextAgentsDoc);
+  console.error("CLAUDE.md must contain only `@AGENTS.md`. Move other text into AGENTS.md.");
+  process.exit(1);
 }
 
 if (skillMirrorFindings.length || guardrailFindings.length || missingRequiredCopy.length) {
@@ -446,7 +425,7 @@ if (skillMirrorFindings.length || guardrailFindings.length || missingRequiredCop
 
 const messages = [
   isSynced ? "BUSINESS-BLUEPRINT.md is already synced." : "BUSINESS-BLUEPRINT.md synced from production files.",
-  agentDocs.isSynced ? "AGENTS.md is already synced." : "AGENTS.md synced from CLAUDE.md.",
+  "CLAUDE.md loads AGENTS.md.",
   "Agency skill mirrors are synced.",
 ];
 

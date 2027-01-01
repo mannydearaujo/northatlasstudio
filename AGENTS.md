@@ -1,13 +1,8 @@
-<!--
-Generated from CLAUDE.md by scripts/sync-agent-docs.mjs.
-Edit CLAUDE.md, then run: node scripts/sync-agent-docs.mjs
--->
-
 # North Atlas Studio website - technical guide
 
 This repo is public. It holds the website and the scripts that support it. Nothing about pricing, strategy, clients, sales or internal process belongs here.
 
-`AGENTS.md` is generated from this file. After editing it, run `node scripts/sync-agent-docs.mjs`.
+This is the shared file for Claude and Codex, and the only one to edit. `CLAUDE.md` just loads it.
 
 ## Start here
 
