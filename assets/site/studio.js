@@ -29,6 +29,19 @@ updateHeader();
 // Local copies never send a request or count in analytics.
 const live = /(^|\.)northatlasstudio\.com$/.test(location.hostname);
 
+if (live) {
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function () { window.dataLayer.push(arguments); };
+  const locationForAnalytics = new URL(location.href);
+  locationForAnalytics.searchParams.delete('site');
+  gtag('js', new Date());
+  gtag('config', 'G-N7Q7ZZ4E64', {page_location: locationForAnalytics.href});
+  const analytics = document.createElement('script');
+  analytics.async = true;
+  analytics.src = 'https://www.googletagmanager.com/gtag/js?id=G-N7Q7ZZ4E64';
+  document.head.append(analytics);
+}
+
 function track(name, params) {
   if (typeof window.gtag === 'function') window.gtag('event', name, params || {});
 }
@@ -43,6 +56,20 @@ for (const link of document.links) {
 }
 
 const panels = document.querySelectorAll('details[data-art]');
+// Keep each diagram with its explanation when the service columns stack.
+if (panels.length) {
+  const mobile = matchMedia('(max-width:720px)');
+  const stage = $('.service-grid .panel');
+  function placeDiagrams() {
+    for (const panel of panels) {
+      const diagram = document.getElementById(panel.dataset.art);
+      (mobile.matches ? panel : stage).append(diagram);
+    }
+  }
+  mobile.addEventListener('change', placeDiagrams);
+  placeDiagrams();
+}
+
 for (const panel of panels) {
   panel.addEventListener('toggle', () => {
     if (!panel.open) return;
