@@ -38,10 +38,10 @@ header.solid,header.expanded{background:#051124f5;backdrop-filter:blur(15px)}
 .scene{position:absolute;bottom:0;left:0;width:100%;aspect-ratio:2;z-index:-1;pointer-events:none}
 .scene img,.scene:after{position:absolute;width:100%;height:100%;inset:0}
 .scene:after{content:"";background:linear-gradient(180deg,#03132d,transparent 10%,transparent 73%,#06102291),linear-gradient(90deg,#071224f5 0%,#071224dc 19%,#071224aa 32%,#06102122 52%,transparent 75%)}
-.node{position:absolute;z-index:1;display:flex;align-items:center;transform:translate(1.35em,-2.6em);font:500 clamp(12px,1vw,19px)/1.1 ui-monospace,Menlo,monospace;letter-spacing:0;color:white;text-shadow:0 1px 3px #000,0 1px 8px #000,0 0 12px #00122d;background:#04112570;padding:2px 4px}
+.node{position:absolute;z-index:1;display:flex;align-items:center;transform:translate(1.35em,-2.6em);font:700 clamp(12px,1vw,19px)/1.1 Manrope,sans-serif;letter-spacing:-.01em;white-space:nowrap;color:white;text-shadow:0 1px 3px #020917,0 1px 9px #020917,0 0 6px #020917;box-shadow:0 0 10px 1px #02142b66;border-radius:6px;background:#02142b52;padding:2px 4px}
 .node:before,.node:after{content:"";position:absolute}
 .node:before{background:white;width:.58em;height:.58em;left:-1.64em;top:2.31em;border-radius:50%;box-shadow:0 0 .35em .18em #86daff,0 0 1em .45em #118dff}
-.node:after{border-top:1px solid #ffffffb0;border-left:1px solid #ffffffb0;width:2.3em;height:1.2em;top:1.36em;left:-.82em;transform:skew(-38deg)}
+.node:after{border-top:1px solid #ffffffb0;border-left:1px solid #ffffffb0;width:1.95em;height:1.2em;top:1.36em;left:-.82em;transform:skew(-38deg)}
 .first{left:48.8%;top:65.2%}
 .second{left:63.8%;top:71.9%}
 .third{left:80.5%;top:83.1%}
@@ -100,6 +100,7 @@ footer .logo{color:white;font-size:21px}
  .scene:after{background:linear-gradient(#03132d,transparent 13%,transparent 75%,#061022a8),linear-gradient(90deg,#071224 0%,#071224cc 30%,#07122400 60%)}
 }
 @media(max-width:900px){
+ .node{font-size:11px}
  :root{--bar:68px;--page-inset:5vw}
  .bar{gap:10px}
  .logo{font-size:clamp(16px,3vw,22px);gap:.4em}
@@ -130,7 +131,6 @@ footer .logo{color:white;font-size:21px}
  .service-grid{gap:0}
  #illustration{grid-row:1;margin-bottom:15px}
  .scene{width:157%;margin-top:0}
- .node{font-size:11px}
  .menu{flex-shrink:0}
  .scroll{font-size:11px;gap:8px}
  .kicker{font-size:11px;gap:.85em}
@@ -683,4 +683,47 @@ noscript{display:block;margin-bottom:1.5em;color:var(--ice)}
  :is(.primary,.outline):hover{translate:0 -2px}
  :is(.primary,.outline):active{translate:0 1px}
  .timeline details[open] p{animation:studio-enter .24s ease-out}
+}
+
+/* The language switch stays visible when the main menu collapses. */
+.languages{display:flex;align-items:center;gap:3px;font-size:14px;font-weight:700;letter-spacing:.02em;flex:none}
+.languages>*{display:grid;place-items:center;min-width:32px;min-height:44px}
+.languages :first-child{order:-1}
+.languages:before{content:"";width:1px;height:14px;background:var(--line)}
+.languages [aria-current]{color:var(--ice);text-decoration:underline;text-underline-offset:5px}
+.languages a:hover{color:var(--ice)}
+.bar>*{flex-shrink:0}
+@media(min-width:901px){
+ .bar{gap:10px}
+ .bar .logo{font-size:clamp(18px,1.75vw,32px)}
+ #menu{gap:1.15vw;font-size:clamp(13px,1.1vw,20px)}
+ .bar .outline{font-size:clamp(13px,1.07vw,19px);padding-inline:1em}
+}
+@media(max-width:1150px){
+ .bar .wide{display:none}
+ .bar .phone{display:inline}
+}
+@media(max-width:900px){
+ .languages{margin-left:auto}
+ .bar .outline{margin-left:0}
+}
+@media(max-width:520px){
+ .bar{gap:4px}
+ .bar .logo{font-size:clamp(14px,3.8vw,18px)}
+ .bar .outline{font-size:12px;padding-inline:9px;min-height:38px}
+ .bar .outline svg{display:none}
+ .languages{font-size:12px;gap:0}
+ .languages>*{min-width:28px}
+ .bar .menu{margin-right:-8px}
+}
+@media(max-width:380px){
+ .bar .outline{display:none}
+ html[lang="pt-BR"] .node.third{margin-left:-24px}
+ html[lang="pt-BR"] .node.third::before,
+ html[lang="pt-BR"] .node.third::after{translate:24px 0}
+}
+html[lang="pt-BR"] .diagram text{font-size:15px}
+html[lang="pt-BR"] #home h1{font-size:min(4.9vw,90px);max-width:10em}
+@media(max-width:900px){
+ html[lang="pt-BR"] #home h1{font-size:clamp(32px,8.8vw,62px)}
 }

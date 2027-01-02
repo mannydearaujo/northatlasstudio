@@ -1,5 +1,10 @@
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+#condicoes .faq-list{max-width:76ch;gap:1em}
+#condicoes p{margin:0}
+#condicoes .btn{justify-self:start}
+.hero h1{text-wrap:balance}
 body{margin:0;font-family:var(--nas-font-body);color:#0B1D3A;background:#fff;line-height:1.65;-webkit-font-smoothing:antialiased}
 a{color:inherit}
 a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #76A6FF;outline-offset:3px}
@@ -116,7 +121,7 @@ h3{font-size:22px}
 .domain-audit-form{display:flex;gap:0;margin-top:22px;background:#fff;border:1px solid #E2E8F0;border-radius:999px;padding:6px;max-width:480px;box-shadow:0 8px 24px rgba(11,29,58,.08)}
 .domain-audit-form input{flex:1;border:0;background:transparent;padding:10px 16px;font:inherit;font-size:15px;color:#0B1D3A;min-width:0}
 .domain-audit-form input::placeholder{color:#64748B}
-.domain-audit-form input:focus{outline:none}
+.domain-audit-form input:focus-visible{outline:2px solid #0647c9;outline-offset:-2px;border-radius:10px}
 .domain-audit-form .btn{border-radius:999px;white-space:nowrap}
 @media(max-width:540px){
   .domain-audit-form{flex-direction:column;border-radius:14px;padding:10px}

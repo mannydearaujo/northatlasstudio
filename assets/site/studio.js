@@ -1,6 +1,25 @@
 const $ = selector => document.querySelector(selector);
 const header = $('header');
 const menu = $('.menu');
+const language = document.documentElement.lang;
+const switchers = document.querySelectorAll('a[hreflang]');
+const preference = 'north-atlas.language';
+
+// Honor explicit page URLs. Only a fresh visit to the homepage uses the saved choice.
+if (window.self === window.top && location.pathname === '/' && !location.hash && !location.search &&
+    !document.referrer.startsWith(location.origin + '/')) {
+  try {
+    if (localStorage.getItem(preference) === 'pt-BR') {
+      location.replace(document.querySelector('.languages a').href);
+    }
+  } catch { /* Blocked storage still permits normal language links. */ }
+}
+for (const link of switchers) {
+  link.addEventListener('click', () => {
+    try { localStorage.setItem(preference, link.hreflang); } catch { /* Optional. */ }
+    link.hash = location.hash;
+  });
+}
 function showMenu(open) {
   header.classList.toggle('expanded', open);
   menu.setAttribute('aria-expanded', String(open));
@@ -27,15 +46,21 @@ window.addEventListener('scroll', updateHeader, {passive:true});
 updateHeader();
 
 // Local copies never send a request or count in analytics.
-const live = /(^|\.)northatlasstudio\.com$/.test(location.hostname);
+const live = ['northatlasstudio.com', 'www.northatlasstudio.com'].includes(location.hostname);
+// Retain legacy website prefills in memory only, before analytics loads.
+const address = new URL(location.href);
+const legacyWebsite = address.searchParams.get('site');
+if (legacyWebsite !== null) {
+  address.searchParams.delete('site');
+  if (!address.hash && document.querySelector('#audit-form')) address.hash = 'audit-form';
+  history.replaceState(history.state, '', address);
+}
 
 if (live) {
   window.dataLayer = window.dataLayer || [];
   window.gtag = function () { window.dataLayer.push(arguments); };
-  const locationForAnalytics = new URL(location.href);
-  locationForAnalytics.searchParams.delete('site');
   gtag('js', new Date());
-  gtag('config', 'G-N7Q7ZZ4E64', {page_location: locationForAnalytics.href});
+  gtag('config', 'G-N7Q7ZZ4E64', {page_location: location.href});
   const analytics = document.createElement('script');
   analytics.async = true;
   analytics.src = 'https://www.googletagmanager.com/gtag/js?id=G-N7Q7ZZ4E64';
@@ -50,7 +75,7 @@ for (const link of document.links) {
   const href = link.getAttribute('href');
   const label = link.textContent.trim().replace(/\s+/g, ' ').slice(0, 80);
   if (/^mailto:/i.test(href)) link.addEventListener('click', () => track('email_click', {link_text: label}));
-  else if (/(^|\/)contact\/?($|[#?])/.test(href)) {
+  else if (/(^|\/)(contact|contato)\/?($|[#?])/.test(href)) {
     link.addEventListener('click', () => track('quote_request_click', {link_text: label, destination: href}));
   }
 }
@@ -112,7 +137,7 @@ function showError(field, invalid) {
 }
 
 function requests() {
-  const params = new URLSearchParams(location.search);
+  const pt = language === 'pt-BR';
   const modes = [...document.querySelectorAll('.modes a')].map(link => {
     const form = $(link.hash);
     const prefix = form.id === 'audit-form' ? 'site' : 'business';
@@ -139,7 +164,7 @@ function requests() {
   }
   read?.addEventListener('input', discardToolCheck);
   read?.addEventListener('change', discardToolCheck);
-  if (params.has('site')) site.form.elements.website.value = asWebsite(params.get('site'));
+  if (legacyWebsite) site.form.elements.website.value = asWebsite(legacyWebsite);
 
   function refresh() {
     for (const mode of modes) {
@@ -162,8 +187,8 @@ function requests() {
 
   function fromAddress() {
     if (location.hash === '#top' && current) return;
-    const mode = modes.find(item => item.link.hash === location.hash) || (params.has('site') ? site : business);
-    select(mode, Boolean(location.hash || params.has('site')));
+    const mode = modes.find(item => item.link.hash === location.hash) || business;
+    select(mode, Boolean(location.hash));
   }
 
   function payload(mode) {
@@ -172,13 +197,15 @@ function requests() {
     if (website) data.set('website', asWebsite(website));
     if (mode === business && read) {
       data.delete(read.name);
-      data.set(read.dataset.emailLabel, read.checked ? 'Yes' : 'No');
+      data.set(read.dataset.emailLabel, pt ? (read.checked ? 'Sim' : 'Não') : (read.checked ? 'Yes' : 'No'));
     }
     return data;
   }
 
   async function send(mode) {
-    if (mode !== current || mode.pending || mode.complete) return 'This request is already being handled.';
+    if (mode !== current || mode.pending || mode.complete) {
+      return pt ? 'Este pedido já está em andamento.' : 'This request is already being handled.';
+    }
     if (mode === business) discardToolCheck();
     const invalid = mode.fields.filter(field => !valid(field));
     for (const field of mode.fields) showError(field, invalid.includes(field));
@@ -201,8 +228,9 @@ function requests() {
     mode.button.querySelector('span').textContent = ok ? mode.initialLabel : mode.button.dataset.retry;
     if (ok) {
       mode.form.reset();
-      track('generate_lead', {method: mode.method});
-      track('contact_form_submit', {form_id: mode.form.id, method: mode.method});
+      const method = pt ? mode.method + '_pt_contact_page' : mode.method;
+      track('generate_lead', {method});
+      track('contact_form_submit', {form_id: mode.form.id, method});
     }
     refresh();
     if (mode === current) (ok ? mode.done : mode.button).focus();

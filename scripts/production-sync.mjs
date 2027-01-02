@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 
 import fs from "node:fs";
+import { execFileSync } from "node:child_process";
 import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -383,6 +384,10 @@ function updateBlueprint(blueprint, snapshot) {
   return next.replace(insertAfter, `${insertAfter}\n\n${generatedBlock}`);
 }
 
+// Generate the Portuguese mirror during sync and reject stale translations during checks.
+execFileSync("python3", [path.join(root, "scripts/localize.py"), ...(checkOnly ? ["--check"] : [])], {
+  stdio: "inherit",
+});
 const { snapshot, missingRequiredCopy } = buildSnapshot();
 const guardrailFindings = runGuardrails();
 const currentBlueprint = read(paths.blueprint);

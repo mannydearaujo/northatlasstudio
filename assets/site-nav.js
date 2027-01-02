@@ -1,4 +1,19 @@
 (function(){
+  var address = new URL(location.href);
+  if (address.searchParams.has('site')) {
+    address.searchParams.delete('site');
+    history.replaceState(history.state, '', address);
+  }
+  if (['northatlasstudio.com', 'www.northatlasstudio.com'].includes(location.hostname)) {
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function(){ window.dataLayer.push(arguments); };
+    window.gtag('js', new Date());
+    window.gtag('config', 'G-N7Q7ZZ4E64', {page_location: location.href});
+    var analytics = document.createElement('script');
+    analytics.async = true;
+    analytics.src = 'https://www.googletagmanager.com/gtag/js?id=G-N7Q7ZZ4E64';
+    document.head.appendChild(analytics);
+  }
   function track(eventName, params){
     if(typeof window.gtag !== 'function') return;
     window.gtag('event', eventName, params || {});
@@ -72,8 +87,14 @@
 
   document.querySelectorAll('form.domain-audit-form').forEach(function(form){
     form.addEventListener('submit', function(){
+      var field = form.querySelector('input[autocomplete="url"]');
+      if (field) {
+        try {
+          sessionStorage.setItem('atlas.website', field.value.trim());
+        } catch { /* The visitor can enter the URL on the contact page. */ }
+      }
       track('quote_request_click', {
-        link_text: 'Get My Free Audit',
+        link_text: form.querySelector('button').textContent.trim(),
         destination: form.getAttribute('action') || '',
         form_id: form.id || 'domain_audit_form'
       });
